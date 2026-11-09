@@ -111,7 +111,7 @@ export default function VelocityMarquee({ primary, secondary }: Props) {
             {word}
           </span>
         ))}
-        separator={<span className="inline-block h-1 w-1 rounded-full bg-gradient-to-r from-shu-500 to-violet-500" />}
+        separator={<span className="inline-block h-1 w-1 rounded-full bg-shu-500" />}
       />
     </div>
   );

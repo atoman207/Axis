@@ -13,7 +13,7 @@ const SPRING = { stiffness: 240, damping: 22, mass: 0.6 };
 
 /**
  * A card that leans toward the cursor in 3D, lit by a soft light that follows it
- * and a blue→violet edge glow. Mouse only — touch and reduced motion stay flat.
+ * and a fine blue edge line. Mouse only — touch and reduced motion stay flat.
  * Children can lift off the surface with `[transform:translateZ(…)]` as long as
  * no ancestor between them and this card clips with `overflow: hidden`.
  */

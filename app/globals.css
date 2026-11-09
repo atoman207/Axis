@@ -3,134 +3,155 @@
 /* `space:` — utilities that only apply while the space theme is active */
 @custom-variant space (&:where([data-theme="space"], [data-theme="space"] *));
 
+/* ========= BRAND PALETTE =========
+   Dark navy #0B1220 · blue #2563EB · white #F7F9FC.
+   The two themes are "light" (white paper) and "space" (the dark theme — the key is
+   kept so saved preferences still apply). */
+
 /* ========= THEME: WHITE (default) ========= */
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
   /* ---- page backdrop ---- */
-  --background: #ffffff;
-  --foreground: #0b1730;
+  --background: #f7f9fc;
+  --foreground: #0b1220;
 
-  /* ---- paper (cool off-white) / navy ink ---- */
-  --washi: #f5f8fc;
-  --washi-deep: #e9eff7;
-  --sumi: #0b1730;
-  --gold: #0284c7;
+  /* ---- paper / navy ink ---- */
+  --washi: #f7f9fc;
+  --washi-deep: #e9eef6;
+  --sumi: #0b1220;
+  --gold: #2563eb;
 
-  /* ---- ai (navy scale) — dark surfaces ---- */
-  --ai-50:  #eef2f9;
-  --ai-100: #dbe3f1;
-  --ai-200: #b9c7e2;
-  --ai-300: #8ea3cc;
-  --ai-400: #627bb1;
-  --ai-500: #445d96;
-  --ai-600: #33487a;
-  --ai-700: #283962;
-  --ai-800: #1c2947;
-  --ai-900: #121c33;
-  --ai-950: #0a1122;
+  /* ---- ai (navy scale, 950 = #0B1220) — dark surfaces ---- */
+  --ai-50:  #f0f3f8;
+  --ai-100: #e1e6ef;
+  --ai-200: #c3cbdb;
+  --ai-300: #97a3b9;
+  --ai-400: #6b7893;
+  --ai-500: #4b5873;
+  --ai-600: #36425c;
+  --ai-700: #263149;
+  --ai-800: #1a2338;
+  --ai-900: #111a2c;
+  --ai-950: #0b1220;
 
-  /* ---- shu (brand blue scale) — primary accent ---- */
-  --shu-50:  #eef5ff;
-  --shu-100: #d9e8ff;
-  --shu-200: #b8d3ff;
-  --shu-300: #8ab6ff;
-  --shu-400: #5691fb;
-  --shu-500: #2f6ff2;
-  --shu-600: #1a56db;
-  --shu-700: #1545b4;
-  --shu-800: #153b91;
-  --shu-900: #152f6e;
-  --shu-950: #0e1d47;
+  /* ---- shu (brand blue scale, 600 = #2563EB) — primary accent ---- */
+  --shu-50:  #eff6ff;
+  --shu-100: #dbeafe;
+  --shu-200: #bfdbfe;
+  --shu-300: #93c5fd;
+  --shu-400: #60a5fa;
+  --shu-500: #3b82f6;
+  --shu-600: #2563eb;
+  --shu-700: #1d4ed8;
+  --shu-800: #1e40af;
+  --shu-900: #1e3a8a;
+  --shu-950: #172554;
 
-  /* ---- gold (sky scale) — secondary accent ---- */
-  --gold-50:  #f0f9ff;
-  --gold-100: #e0f2fe;
-  --gold-200: #bae6fd;
-  --gold-300: #7dd3fc;
-  --gold-400: #38bdf8;
-  --gold-500: #0ea5e9;
-  --gold-600: #0284c7;
-  --gold-700: #0369a1;
-  --gold-800: #075985;
-  --gold-900: #0c4a6e;
+  /* ---- gold (muted steel blue) — quiet secondary accent ---- */
+  --gold-50:  #f3f6fa;
+  --gold-100: #e6ecf4;
+  --gold-200: #ccd8e8;
+  --gold-300: #a7bad6;
+  --gold-400: #7b96c0;
+  --gold-500: #5677ab;
+  --gold-600: #3e5f95;
+  --gold-700: #334e7a;
+  --gold-800: #2b4063;
+  --gold-900: #243552;
 
   /* ---- surfaces ---- */
-  --band: rgba(232, 239, 249, 0.42);    /* alternating section tint — translucent so the mist shows through */
+  --band: rgba(233, 238, 246, 0.55);    /* alternating section tint — translucent over the network */
   --surface: #ffffff;                   /* cards */
   --popover: #ffffff;                   /* floating panels, always opaque */
-  --sunken: #f4f6f9;
+  --sunken: #eef2f7;
   --field: #ffffff;
   --autofill: #ffffff;
-  --chrome: rgba(255, 255, 255, 0.92);  /* header */
+  --chrome: rgba(247, 249, 252, 0.9);   /* header */
   --footer: var(--ai-950);
 
   /* ---- hairlines ---- */
-  --line-soft: #eef2f6;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --grid-line: rgba(11, 23, 48, 0.04);
+  --line-soft: #edf1f6;
+  --line: #dfe5ee;
+  --line-strong: #c6cfdc;
+  --grid-line: rgba(11, 18, 32, 0.04);
 
-  /* ---- text ---- */
-  --ink-soft: #3b4a63;
-  --muted: #5b6b84;
-  --faint: #8a97ad;
-  --ghost: #cbd5e1;
+  /* ---- text (all ≥ 4.5:1 on the page colour) ---- */
+  --ink-soft: #33415a;
+  --muted: #4f5b72;
+  --faint: #5f6b83;
+  --ghost: #c6cfdc;
 
   /* ---- accents readable on the page backdrop ---- */
   --accent: var(--shu-600);
   --accent-strong: var(--shu-700);
   --accent-alt: var(--gold-600);
-  --gradient-text: linear-gradient(135deg, #2f6ff2 0%, #0ea5e9 55%, #1545b4 100%);
+  --gradient-text: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
 }
 
-/* ========= THEME: SPACE ========= */
+/* ========= THEME: DARK (key "space") ========= */
 [data-theme="space"] {
   color-scheme: dark;
 
-  --background: #03050d;
-  --foreground: #edf2ff;
+  --background: #0b1220;
+  --foreground: #f7f9fc;
 
-  --washi: #070b1a;
-  --washi-deep: #0b1126;
-  --sumi: #edf2ff;
-  --gold: #38bdf8;
+  --washi: #0e1627;
+  --washi-deep: #121b2f;
+  --sumi: #f7f9fc;
+  --gold: #60a5fa;
 
-  /* the palest tints turn into soft glows on a dark sky */
-  --ai-50:  rgba(142, 163, 204, 0.1);
-  --ai-100: rgba(142, 163, 204, 0.2);
-  --ai-200: rgba(142, 163, 204, 0.32);
-  --shu-50:  rgba(86, 145, 251, 0.1);
-  --shu-100: rgba(86, 145, 251, 0.2);
-  --shu-200: rgba(86, 145, 251, 0.34);
-  --gold-50:  rgba(56, 189, 248, 0.08);
-  --gold-100: rgba(56, 189, 248, 0.15);
-  --gold-200: rgba(56, 189, 248, 0.26);
+  /* the palest tints become quiet washes on navy */
+  --ai-50:  rgba(148, 163, 184, 0.08);
+  --ai-100: rgba(148, 163, 184, 0.16);
+  --ai-200: rgba(148, 163, 184, 0.26);
+  --shu-50:  rgba(37, 99, 235, 0.12);
+  --shu-100: rgba(37, 99, 235, 0.2);
+  --shu-200: rgba(37, 99, 235, 0.32);
+  --gold-50:  rgba(96, 165, 250, 0.07);
+  --gold-100: rgba(96, 165, 250, 0.13);
+  --gold-200: rgba(96, 165, 250, 0.22);
 
-  --band: rgba(110, 124, 255, 0.05);
-  --surface: rgba(10, 15, 34, 0.72);
-  --popover: #0b1124;
-  --sunken: rgba(255, 255, 255, 0.05);
-  --field: rgba(255, 255, 255, 0.05);
-  --autofill: #0d1329;
-  --chrome: rgba(4, 7, 18, 0.7);
-  --footer: rgba(3, 5, 13, 0.78);
+  --band: rgba(247, 249, 252, 0.025);
+  --surface: rgba(17, 26, 44, 0.92);
+  --popover: #111a2c;
+  --sunken: rgba(247, 249, 252, 0.04);
+  --field: rgba(247, 249, 252, 0.04);
+  --autofill: #131c30;
+  --chrome: rgba(11, 18, 32, 0.86);
+  --footer: #080d18;
 
-  --line-soft: rgba(150, 166, 255, 0.1);
-  --line: rgba(150, 166, 255, 0.17);
-  --line-strong: rgba(150, 166, 255, 0.3);
-  --grid-line: rgba(150, 166, 255, 0.05);
+  --line-soft: rgba(148, 163, 184, 0.1);
+  --line: rgba(148, 163, 184, 0.18);
+  --line-strong: rgba(148, 163, 184, 0.3);
+  --grid-line: rgba(148, 163, 184, 0.05);
 
-  --ink-soft: #cbd3ea;
-  --muted: #a4aecb;
-  --faint: #8590b2;
-  --ghost: rgba(150, 166, 255, 0.4);
+  --ink-soft: #cdd5e3;
+  --muted: #a3aec1;
+  --faint: #8995aa;
+  --ghost: rgba(148, 163, 184, 0.4);
 
-  --accent: #7fb2ff;
-  --accent-strong: #b5d3ff;
-  --accent-alt: #7dd3fc;
-  --gradient-text: linear-gradient(135deg, #7fb2ff 0%, #7dd3fc 50%, #5691fb 100%);
+  /* #2563EB itself is too dark for text on navy, so text accents use its lighter steps */
+  --accent: #60a5fa;
+  --accent-strong: #93c5fd;
+  --accent-alt: #93b2e0;
+  --gradient-text: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+}
+
+/* The default sky palette is cyan; remap it to the brand blue so every sky-* accent stays on palette. */
+@theme {
+  --color-sky-50: #eff6ff;
+  --color-sky-100: #dbeafe;
+  --color-sky-200: #bfdbfe;
+  --color-sky-300: #93c5fd;
+  --color-sky-400: #60a5fa;
+  --color-sky-500: #3b82f6;
+  --color-sky-600: #2563eb;
+  --color-sky-700: #1d4ed8;
+  --color-sky-800: #1e40af;
+  --color-sky-900: #1e3a8a;
+  --color-sky-950: #172554;
 }
 @theme inline {
   --color-background: var(--background);
@@ -305,12 +326,12 @@ textarea:-webkit-autofill:focus {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--washi-deep); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(26, 86, 219, 0.5), rgba(139, 92, 246, 0.5));
+  background: rgba(37, 99, 235, 0.45);
   border-radius: 2px;
 }
 
 ::selection {
-  background: rgba(86, 145, 251, 0.24);
+  background: rgba(37, 99, 235, 0.2);
 }
 
 /* ========= GLASS ========= */
@@ -325,32 +346,19 @@ textarea:-webkit-autofill:focus {
 
 /* Tinted glass — hero badge */
 .glass-tint {
-  background: rgba(86, 145, 251, 0.08);
-  border: 1px solid rgba(86, 145, 251, 0.28);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.28);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
 /* ========= GRADIENT ========= */
-/* brand gradient — blue to sky to deep blue */
+/* brand blue — a barely-there shift between two blues, so it reads as one colour */
 .gradient-text {
   background: var(--gradient-text);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.gradient-text-blue {
-  background: linear-gradient(135deg, #38bdf8 0%, #1a56db 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@keyframes gradient-border {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 /* Cinematic card entrance: rises, sharpens and opens from the bottom edge. */
@@ -369,16 +377,6 @@ textarea:-webkit-autofill:focus {
   }
 }
 
-.gradient-border {
-  background: linear-gradient(135deg, #1a56db, #0ea5e9, #121c33, #1a56db);
-  background-size: 300% 300%;
-  animation: gradient-border 4s ease infinite;
-}
-
-.glow-sky {
-  box-shadow: 0 0 40px rgba(86, 145, 251, 0.22), 0 0 80px rgba(14, 165, 233, 0.1);
-}
-
 /* ========= GRID BACKGROUNDS ========= */
 .grid-bg {
   background-image:
@@ -389,8 +387,8 @@ textarea:-webkit-autofill:focus {
 
 .grid-bg-dark {
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -407,9 +405,9 @@ textarea:-webkit-autofill:focus {
 
 .seigaiha-dark {
   background-image:
-    radial-gradient(circle at 50% 100%, transparent 20%, rgba(56, 189, 248, 0.1) 21%, rgba(56, 189, 248, 0.1) 34%, transparent 35%, transparent 40%, rgba(56, 189, 248, 0.1) 41%, rgba(56, 189, 248, 0.1) 54%, transparent 55%),
-    radial-gradient(circle at 0 100%, transparent 20%, rgba(56, 189, 248, 0.1) 21%, rgba(56, 189, 248, 0.1) 34%, transparent 35%, transparent 40%, rgba(56, 189, 248, 0.1) 41%, rgba(56, 189, 248, 0.1) 54%, transparent 55%),
-    radial-gradient(circle at 100% 100%, transparent 20%, rgba(56, 189, 248, 0.1) 21%, rgba(56, 189, 248, 0.1) 34%, transparent 35%, transparent 40%, rgba(56, 189, 248, 0.1) 41%, rgba(56, 189, 248, 0.1) 54%, transparent 55%);
+    radial-gradient(circle at 50% 100%, transparent 20%, rgba(148, 163, 184, 0.1) 21%, rgba(148, 163, 184, 0.1) 34%, transparent 35%, transparent 40%, rgba(148, 163, 184, 0.1) 41%, rgba(148, 163, 184, 0.1) 54%, transparent 55%),
+    radial-gradient(circle at 0 100%, transparent 20%, rgba(148, 163, 184, 0.1) 21%, rgba(148, 163, 184, 0.1) 34%, transparent 35%, transparent 40%, rgba(148, 163, 184, 0.1) 41%, rgba(148, 163, 184, 0.1) 54%, transparent 55%),
+    radial-gradient(circle at 100% 100%, transparent 20%, rgba(148, 163, 184, 0.1) 21%, rgba(148, 163, 184, 0.1) 34%, transparent 35%, transparent 40%, rgba(148, 163, 184, 0.1) 41%, rgba(148, 163, 184, 0.1) 54%, transparent 55%);
   background-size: 60px 30px;
 }
 
@@ -449,47 +447,26 @@ textarea:-webkit-autofill:focus {
   mask: var(--icon) center / contain no-repeat;
 }
 
-/* ========= SPACE BACKDROP ========= */
-/* Painted under the WebGL canvas: shows instantly, and stands in if WebGL is unavailable. */
+/* ========= BACKDROP — AI neural network ========= */
+/* The page colour shows at once; the network canvases fade in over it after hydration. */
 .space-backdrop {
   background-color: var(--background);
 }
 
-.space-backdrop::before,
-.space-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* taller than the screen, so it can drift up a little as the page scrolls (lvh: steady on phones) */
+.neural-sheet {
+  height: 115vh;
+  height: 115lvh;
+}
+
+.neural-canvas {
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.8s ease;
 }
 
-/* deep-space glow */
-.space-backdrop::before {
-  background:
-    radial-gradient(120% 80% at 82% -10%, rgba(88, 70, 190, 0.32), transparent 60%),
-    radial-gradient(90% 70% at 8% 108%, rgba(26, 86, 219, 0.28), transparent 62%),
-    radial-gradient(70% 60% at 50% 50%, rgba(14, 22, 58, 0.6), transparent 75%),
-    linear-gradient(180deg, #03050d 0%, #060a1c 55%, #03050d 100%);
+.neural-canvas[data-ready="true"] {
+  opacity: 1;
 }
-
-/* a still layer of faint, far-away stars */
-.space-backdrop::after {
-  background-image:
-    radial-gradient(1px 1px at 11% 17%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 29% 71%, rgba(196, 214, 255, 0.7) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 47% 33%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 88%, rgba(255, 236, 205, 0.7) 50%, transparent 51%),
-    radial-gradient(1px 1px at 78% 9%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 91% 54%, rgba(180, 255, 221, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 5% 92%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 38% 5%, rgba(214, 200, 255, 0.7) 50%, transparent 51%);
-  background-size: 380px 380px;
-}
-
-[data-theme="space"] .space-backdrop::before { opacity: 1; }
-[data-theme="space"] .space-backdrop::after { opacity: 0.55; }
-
 /* ========= THEME SWITCH — circular reveal ========= */
 :root.theme-reveal::view-transition-old(root),
 :root.theme-reveal::view-transition-new(root) {
@@ -561,20 +538,14 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ===================================================================== */
-/* ========= MOTION — shared effects in blue · white · violet ========== */
+/* ========= MOTION — shared effects, kept quiet and on palette ======== */
 /* ===================================================================== */
-:root {
-  --glow-blue: 47, 111, 242;
-  --glow-sky: 56, 189, 248;
-  --glow-violet: 139, 92, 246;
-}
-
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
-/* ========= TILT CARD — cursor light + edge glow ========= */
+/* ========= TILT CARD — a faint light and a fine edge line near the cursor ========= */
 .tilt-card {
   --mx: 50%;
   --my: 50%;
@@ -592,23 +563,13 @@ textarea:-webkit-autofill:focus {
 }
 
 .tilt-glare {
-  background: radial-gradient(
-    560px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.16),
-    rgba(var(--glow-violet), 0.08) 32%,
-    transparent 62%
-  );
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.1), transparent 60%);
 }
 
-/* 1px ring lit only near the cursor: the gradient is masked down to the border box */
+/* 1px ring shown only near the cursor: the gradient is masked down to the border box */
 .tilt-edge {
   padding: 1px;
-  background: radial-gradient(
-    320px circle at var(--mx) var(--my),
-    rgba(125, 211, 252, 0.95),
-    rgba(var(--glow-violet), 0.7) 38%,
-    transparent 70%
-  );
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.55), transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -625,79 +586,14 @@ textarea:-webkit-autofill:focus {
   .tilt-glare { display: none; }
 }
 
-/* ========= SHEEN — a light streak across a button on hover ========= */
-.sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 45%;
-  pointer-events: none;
-  transform: translateX(-160%) skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-}
-
-.sheen:hover::after {
-  transform: translateX(320%) skewX(-20deg);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Soft halo that keeps breathing around the primary call to action */
-@keyframes glow-ring {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--glow-sky), 0.45), 0 12px 32px -12px rgba(var(--glow-violet), 0.7); }
-  70%  { box-shadow: 0 0 0 14px rgba(var(--glow-sky), 0), 0 12px 32px -12px rgba(var(--glow-violet), 0.7); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--glow-sky), 0), 0 12px 32px -12px rgba(var(--glow-violet), 0.7); }
-}
-
-.cta-glow {
-  animation: glow-ring 2.8s ease-out infinite;
-}
-
 /* ========= HERO ATMOSPHERE ========= */
 .hero-grid {
   background-image:
-    linear-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
   background-size: 72px 72px;
   -webkit-mask-image: radial-gradient(ellipse 70% 65% at 28% 60%, #000 5%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 65% at 28% 60%, #000 5%, transparent 75%);
-}
-
-/* light that follows the cursor across the footage (desktop only) */
-.hero-spotlight {
-  background: radial-gradient(
-    560px circle at var(--sx, 30%) var(--sy, 55%),
-    rgba(86, 145, 251, 0.2),
-    rgba(var(--glow-violet), 0.12) 40%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-[data-spotlight="on"] .hero-spotlight {
-  opacity: 1;
-}
-
-@keyframes aurora-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33%      { transform: translate3d(6%, -5%, 0) scale(1.08); }
-  66%      { transform: translate3d(-5%, 4%, 0) scale(0.95); }
-}
-
-.aurora {
-  animation: aurora-drift 22s ease-in-out infinite;
-}
-
-.aurora--slow {
-  animation-duration: 30s;
-  animation-direction: reverse;
 }
 
 @keyframes scroll-cue {
@@ -711,12 +607,6 @@ textarea:-webkit-autofill:focus {
   20%  { opacity: 1; }
   100% { transform: translateX(100%); opacity: 0; }
 }
-
-/* ========= PARTICLE WAVE (Three.js) ========= */
-.particle-wave canvas {
-  animation: fade-in 1.6s ease both;
-}
-
 /* ========= TECH STACK FIELD — CSS drift, paused off-screen ========= */
 @keyframes tech-drift {
   0%, 100% { transform: translate3d(0, 0, 0); }
@@ -760,7 +650,7 @@ textarea:-webkit-autofill:focus {
   opacity: 0.26;
 }
 
-/* data packets: a bright dash (and a wide faint twin as its glow) riding each connection */
+/* data packets: a short dash (and a wide, very faint twin) riding each connection */
 .arch-edge-glow,
 .arch-edge-pulse {
   stroke-dasharray: 8 150;
@@ -771,8 +661,8 @@ textarea:-webkit-autofill:focus {
 }
 
 .arch-edge-glow {
-  stroke-width: 8;
-  opacity: 0.22;
+  stroke-width: 6;
+  opacity: 0.1;
 }
 
 .arch-edge-pulse {
@@ -799,14 +689,14 @@ textarea:-webkit-autofill:focus {
   animation-direction: reverse;
 }
 
-/* packet core: deep blue on paper, near-white on the night sky */
+/* packet core: brand blue on paper, white on navy */
 :root,
 [data-theme="light"] {
-  --arch-pulse: #3355f0;
+  --arch-pulse: #2563eb;
 }
 
 [data-theme="space"] {
-  --arch-pulse: #e0f2fe;
+  --arch-pulse: #f7f9fc;
 }
 
 @keyframes arch-pulse {
@@ -858,7 +748,7 @@ textarea:-webkit-autofill:focus {
   animation-delay: 1.6s;
 }
 
-/* ========= DEVELOPMENT FLOW — glowing progress line ========= */
+/* ========= DEVELOPMENT FLOW — progress line ========= */
 .flow-track {
   position: absolute;
   border-radius: 9999px;
@@ -881,20 +771,18 @@ textarea:-webkit-autofill:focus {
   inset: 0;
   border-radius: inherit;
   transform-origin: 0 0;
-  box-shadow: 0 0 10px rgba(var(--glow-sky), 0.65), 0 0 24px rgba(var(--glow-violet), 0.4);
+  background: var(--shu-600);
 }
 
 [data-axis="x"] > .flow-fill {
   transform: scaleX(var(--flow, 0));
-  background: linear-gradient(90deg, #2f6ff2, #38bdf8 55%, #8b5cf6);
 }
 
 [data-axis="y"] > .flow-fill {
   transform: scaleY(var(--flow, 0));
-  background: linear-gradient(180deg, #2f6ff2, #38bdf8 55%, #8b5cf6);
 }
 
-/* the bright point at the tip of the line */
+/* the point at the tip of the line */
 .flow-head {
   position: absolute;
   width: 10px;
@@ -904,10 +792,7 @@ textarea:-webkit-autofill:focus {
   opacity: var(--flow-head, 0);
   transform: translate(-50%, -50%);
   transition: opacity 0.3s ease;
-  box-shadow:
-    0 0 0 3px rgba(var(--glow-violet), 0.3),
-    0 0 14px 4px rgba(var(--glow-sky), 0.85),
-    0 0 30px 8px rgba(var(--glow-violet), 0.45);
+  box-shadow: 0 0 0 2px var(--shu-600), 0 0 0 5px rgba(37, 99, 235, 0.15);
 }
 
 [data-axis="x"] > .flow-head {
@@ -925,38 +810,10 @@ textarea:-webkit-autofill:focus {
   100% { transform: scale(1.9); opacity: 0; }
 }
 
-/* ========= SATELLITE CURSOR (space theme) ========= */
-/* SVG first for crisp edges; the PNG is for browsers without SVG cursors. Hotspot = the dish's feed. */
-[data-theme="space"] body {
-  cursor: url("/cursors/satellite.svg") 8 8, url("/cursors/satellite.png") 8 8, auto;
-}
+/* ========= CURSOR =========
+   The browser's own pointer everywhere — no custom or drawn cursor. */
 
-/* over anything clickable the satellite starts transmitting */
-[data-theme="space"] :is(a[href], button:not(:disabled), [role="button"], summary, label[for], select, .cursor-pointer) {
-  cursor: url("/cursors/satellite-link.svg") 8 8, url("/cursors/satellite-link.png") 8 8, pointer;
-}
-
-/* ========= AIRPLANE CURSOR (white theme) ========= */
-/* nose up-left at the hotspot; a white halo keeps it visible over the dark hero and footer */
-[data-theme="light"] body {
-  cursor: url("/cursors/airplane.svg") 4 4, url("/cursors/airplane.png") 4 4, auto;
-}
-
-/* over anything clickable the engines open up and leave contrails */
-[data-theme="light"] :is(a[href], button:not(:disabled), [role="button"], summary, label[for], select, .cursor-pointer) {
-  cursor: url("/cursors/airplane-link.svg") 4 4, url("/cursors/airplane-link.png") 4 4, pointer;
-}
-
-/* text fields keep the I-beam in both themes */
-[data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]), textarea, [contenteditable="true"]) {
-  cursor: text;
-}
-
-/* When FlightCursor runs it draws the craft itself and hides the system pointer with
-   its own injected style — so these image cursors are the touch / no-JS / reduced-motion
-   fallback. */
-
-/* ========= CLICK RIPPLES ========= */
+/* ========= TAP RIPPLE (touch) — one quiet ring ========= */
 .click-ripple {
   position: absolute;
   width: 0;
@@ -974,47 +831,17 @@ textarea:-webkit-autofill:focus {
   animation: ripple-out 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.click-ripple > i:nth-child(2) { animation-delay: 0.14s; }
-.click-ripple > i:nth-child(3) { animation-delay: 0.28s; }
-
-/* white theme: rings on water */
 .click-ripple--water > i {
-  border: 1.5px solid rgba(47, 111, 242, 0.5);
-  box-shadow: 0 0 14px rgba(var(--glow-violet), 0.18), inset 0 0 12px rgba(var(--glow-sky), 0.2);
+  border: 1px solid rgba(37, 99, 235, 0.45);
 }
 
-.click-ripple--water > i:first-child {
-  background: radial-gradient(circle, rgba(86, 145, 251, 0.16), transparent 70%);
-}
-
-/* space theme: the satellite's signal pulse */
 .click-ripple--signal > i {
-  border: 1.5px solid rgba(125, 211, 252, 0.85);
-  box-shadow: 0 0 16px rgba(var(--glow-sky), 0.5);
-}
-
-.click-ripple--signal > i:nth-child(2) {
-  border-style: dashed;
-  border-color: rgba(167, 139, 250, 0.8);
+  border: 1px solid rgba(147, 197, 253, 0.6);
 }
 
 @keyframes ripple-out {
-  0%   { transform: scale(0.08); opacity: 0.95; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-
-/* ========= MIST (white theme backdrop) ========= */
-.mist-canvas {
-  opacity: 0;
-  transition: opacity 1.4s ease;
-}
-
-.mist-canvas[data-ready="true"] {
-  opacity: 1;
-}
-
-.mist-fallback {
-  opacity: 0.8;
+  0%   { transform: scale(0.1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
 }
 
 /* ========= WAVES — seamless periodic SVGs slid sideways ========= */
@@ -1025,15 +852,6 @@ textarea:-webkit-autofill:focus {
 
 .silk-drift {
   animation: silk-drift 50s linear infinite;
-}
-
-@keyframes silk-bob {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50%      { transform: translate3d(0, -10px, 0); }
-}
-
-.silk-bob {
-  animation: silk-bob 12s ease-in-out infinite;
 }
 
 /* ========= MARQUEE ========= */
@@ -1060,8 +878,7 @@ textarea:-webkit-autofill:focus {
 
   .arch-edge-glow,
   .arch-edge-pulse,
-  .flow-head,
-  .hero-spotlight {
+  .flow-head {
     display: none;
   }
 }

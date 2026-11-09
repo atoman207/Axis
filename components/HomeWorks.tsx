@@ -25,7 +25,7 @@ function WorkCard({ site }: { site: FeaturedWork }) {
         href={`/go/${site.id}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block h-full overflow-hidden border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-shu-300 hover:shadow-[0_26px_50px_-28px_rgba(47,111,242,0.55),0_14px_30px_-22px_rgba(139,92,246,0.45)] focus-visible:outline-none"
+        className="group block h-full overflow-hidden border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-shu-300 hover:shadow-[0_24px_48px_-28px_rgba(11,18,32,0.35)] focus-visible:outline-none"
       >
         <SitePreviewImage url={site.url} imageUrl={site.image_url} categoryLabel={site.categoryLabel} />
         <div className="flex flex-wrap gap-1.5 p-4 sm:p-5">
@@ -127,7 +127,7 @@ function StickyWorks({ works }: { works: FeaturedWork[] }) {
             <div aria-hidden className="relative h-px max-w-xs flex-1 overflow-hidden bg-line">
               <motion.div
                 style={{ scaleX: scrollYProgress }}
-                className="absolute inset-0 origin-left bg-gradient-to-r from-shu-500 via-sky-400 to-violet-500"
+                className="absolute inset-0 origin-left bg-shu-500"
               />
             </div>
           </div>

@@ -64,7 +64,7 @@ const ja = {
   controls: {
     language: "言語を切り替える",
     toLight: "ホワイト背景に切り替える",
-    toSpace: "宇宙背景に切り替える",
+    toSpace: "ダークテーマに切り替える",
   },
 
   pageHeader: {

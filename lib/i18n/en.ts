@@ -65,7 +65,7 @@ const en: Dictionary = {
   controls: {
     language: "Switch language",
     toLight: "Switch to white background",
-    toSpace: "Switch to space background",
+    toSpace: "Switch to dark theme",
   },
 
   pageHeader: {

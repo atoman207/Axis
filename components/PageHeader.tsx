@@ -64,16 +64,15 @@ export default function PageHeader({ page, backgroundImage }: Props) {
           </motion.div>
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#060d1f]/88 via-[#060d1f]/72 to-[#060d1f]/45"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1220]/88 via-[#0b1220]/72 to-[#0b1220]/45"
           />
           <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px overflow-hidden">
-            <span className="absolute inset-0 animate-[sweep-x_2.2s_cubic-bezier(0.65,0,0.35,1)_0.5s_both] bg-gradient-to-r from-transparent via-sky-300 to-transparent" />
+            <span className="absolute inset-0 animate-[sweep-x_2.2s_cubic-bezier(0.65,0,0.35,1)_0.5s_both] bg-gradient-to-r from-transparent via-white/70 to-transparent" />
           </div>
         </>
       ) : (
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-shu-100/50 blur-[140px]" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
         </div>
       )}

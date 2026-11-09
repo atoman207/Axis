@@ -25,7 +25,6 @@ type ServiceStyle = {
   bgSrc: string;
   accent: string;
   border: string;
-  threeColor: string;
   tagBg: string;
   tagBorder: string;
 };
@@ -46,7 +45,6 @@ export const services: ServiceStyle[] = [
     iconSrc: lucide("sparkles"),
     accent: "text-accent",
     border: "border-shu-100",
-    threeColor: "#2f6ff2",
     tagBg: "bg-shu-50", tagBorder: "border-shu-100",
   },
   {
@@ -64,7 +62,6 @@ export const services: ServiceStyle[] = [
     iconSrc: lucide("code-xml"),
     accent: "text-accent-alt",
     border: "border-gold-200",
-    threeColor: "#0ea5e9",
     tagBg: "bg-gold-50", tagBorder: "border-gold-200",
   },
   {
@@ -82,7 +79,6 @@ export const services: ServiceStyle[] = [
     iconSrc: lucide("cloud"),
     accent: "text-accent",
     border: "border-ai-100",
-    threeColor: "#5691fb",
     tagBg: "bg-ai-50", tagBorder: "border-ai-100",
   },
   {
@@ -99,7 +95,6 @@ export const services: ServiceStyle[] = [
     iconSrc: lucide("smartphone"),
     accent: "text-accent",
     border: "border-shu-100",
-    threeColor: "#38bdf8",
     tagBg: "bg-shu-50", tagBorder: "border-shu-100",
   },
   {
@@ -116,7 +111,6 @@ export const services: ServiceStyle[] = [
     iconSrc: lucide("palette"),
     accent: "text-accent",
     border: "border-ai-100",
-    threeColor: "#8ab6ff",
     tagBg: "bg-ai-50", tagBorder: "border-ai-100",
   },
   {
@@ -133,7 +127,6 @@ export const services: ServiceStyle[] = [
     iconSrc: lucide("briefcase-business"),
     accent: "text-accent-alt",
     border: "border-gold-200",
-    threeColor: "#7dd3fc",
     tagBg: "bg-gold-50", tagBorder: "border-gold-200",
   },
 ];
@@ -152,10 +145,6 @@ export default function Services() {
 
   return (
     <section id="service" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-shu-100/30 rounded-full blur-[100px]" />
-      </div>
-
       <div ref={ref} className="max-w-7xl mx-auto px-6">
         <div className="mb-16 text-center">
           <SectionEyebrow align="center">Service</SectionEyebrow>
@@ -190,7 +179,7 @@ export default function Services() {
                       setSelectedId(s.id);
                     }
                   }}
-                  className={`group h-full cursor-pointer border ${s.border} bg-surface transition-shadow duration-500 hover:shadow-[0_32px_64px_-32px_rgba(47,111,242,0.65),0_18px_40px_-26px_rgba(139,92,246,0.55)] focus-visible:outline-none`}
+                  className={`group h-full cursor-pointer border ${s.border} bg-surface transition-shadow duration-500 hover:shadow-[0_24px_48px_-28px_rgba(11,18,32,0.35)] focus-visible:outline-none`}
                 >
                   {/* clipped backdrop — kept apart so the content above can lift in 3D */}
                   <div aria-hidden className="absolute inset-0 overflow-hidden">
@@ -198,13 +187,13 @@ export default function Services() {
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
                       style={{ backgroundImage: `url(${s.bgSrc})` }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/92 via-[#060d1f]/72 to-[#060d1f]/35" />
-                    {/* soft blue/violet light rising from below on hover */}
-                    <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_125%,rgba(47,111,242,0.5),rgba(139,92,246,0.18)_45%,transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1220]/92 via-[#0b1220]/72 to-[#0b1220]/35" />
+                    {/* a soft blue wash rising from below on hover */}
+                    <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_125%,rgba(37,99,235,0.3),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
                   </div>
 
                   <div className="relative z-10 flex h-full min-h-[280px] flex-col p-7 [transform-style:preserve-3d]">
-                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-500 [transform:translateZ(36px)] group-hover:border-sky-300/60 group-hover:shadow-[0_0_24px_rgba(56,189,248,0.45)]">
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-[transform,border-color] duration-500 [transform:translateZ(36px)] group-hover:border-white/60">
                       <span
                         aria-hidden="true"
                         className="icon-mask h-5 w-5 opacity-90"

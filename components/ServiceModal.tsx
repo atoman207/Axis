@@ -2,13 +2,8 @@
 
 import { useEffect, useId, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import dynamic from "next/dynamic";
 import { useI18n } from "@/components/PreferencesProvider";
-import SceneBoundary from "@/components/SceneBoundary";
-import { useWebGLSupport } from "@/lib/webgl";
 import SiteButton from "@/components/SiteButton";
-
-const ModalScene = dynamic(() => import("./ModalScene"), { ssr: false });
 
 export type ServiceDetail = {
   title: string;
@@ -17,7 +12,6 @@ export type ServiceDetail = {
   overview: string;
   steps: string[];
   features: string[];
-  threeColor: string;
   accent: string;   // Tailwind text class e.g. "text-accent"
   border: string;   // Tailwind border class
 };
@@ -31,7 +25,6 @@ export default function ServiceModal({ service, onClose }: Props) {
   const { t } = useI18n();
   const labels = t.services.modal;
   const titleId = useId();
-  const webgl = useWebGLSupport();
   const closeRef = useRef<HTMLButtonElement>(null);
   const isOpen = service !== null;
 
@@ -71,16 +64,7 @@ export default function ServiceModal({ service, onClose }: Props) {
           onClick={onClose}
         >
           {/* Backdrop */}
-          <div className="absolute inset-0 bg-ai-900/80 backdrop-blur-xl" />
-
-          {/* Three.js canvas */}
-          <div className="absolute inset-0 opacity-25 pointer-events-none">
-            {webgl && (
-              <SceneBoundary>
-                <ModalScene color={service.threeColor} />
-              </SceneBoundary>
-            )}
-          </div>
+          <div className="absolute inset-0 bg-ai-950/80 backdrop-blur-md" />
 
           {/* Modal card */}
           <motion.div
@@ -130,7 +114,7 @@ export default function ServiceModal({ service, onClose }: Props) {
                     initial={{ scaleY: 0 }}
                     animate={{ scaleY: 1 }}
                     transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-4 top-0 bottom-0 w-px origin-top bg-gradient-to-b from-shu-500 via-sky-400 to-violet-500/0 shadow-[0_0_8px_rgba(56,189,248,0.6)]"
+                    className="absolute left-4 top-0 bottom-0 w-px origin-top bg-gradient-to-b from-shu-500 to-shu-500/0"
                   />
                   <div className="space-y-4 pl-10">
                     {service.steps.map((step, i) => (

@@ -56,10 +56,6 @@ export default function Mission() {
 
   return (
     <section className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-shu-100/40 rounded-full blur-[120px]" />
-      </div>
-
       <div ref={ref} className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Mission */}
         <div className="mb-14 text-center sm:mb-18 md:mb-24">
@@ -125,7 +121,7 @@ export default function Mission() {
                 />
                 <div
                   aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/90 via-[#060d1f]/68 to-[#060d1f]/30"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0b1220]/90 via-[#0b1220]/68 to-[#0b1220]/30"
                 />
 
                 <div className="relative z-10 flex h-full flex-col p-5 sm:p-6">

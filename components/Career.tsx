@@ -50,8 +50,8 @@ const positions: Position[] = [
     id: "design",
     role: "UI/UX Designer",
     bg: "/skillcard/skillcard-1.png",
-    border: "border-pink-400/50",
-    glow: "rgba(244, 114, 182, 0.55)",
+    border: "border-shu-300/50",
+    glow: "rgba(147, 197, 253, 0.55)",
   },
 ];
 
@@ -93,59 +93,19 @@ function CareerCardFace({
   );
 }
 
-function RadiatingLight({ color }: { color: string }) {
+/** A quiet pool of the card's colour behind the drawn card — still, no rays or pulses. */
+function SoftLight({ color }: { color: string }) {
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
-      {/* Soft bloom */}
       <motion.div
         className="absolute h-[70vmin] w-[70vmin] rounded-full"
         style={{
           background: `radial-gradient(circle, ${color} 0%, transparent 62%)`,
         }}
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: [0.35, 0.7, 0.45], scale: [0.85, 1.08, 0.95] }}
-        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.35 }}
+        transition={{ duration: 0.6 }}
       />
-
-      {/* Spinning ray burst */}
-      <motion.div
-        className="absolute h-[95vmin] w-[95vmin]"
-        style={{
-          background: `conic-gradient(from 0deg, transparent 0deg, ${color} 8deg, transparent 16deg, transparent 36deg, ${color} 44deg, transparent 52deg, transparent 72deg, ${color} 80deg, transparent 88deg, transparent 108deg, ${color} 116deg, transparent 124deg, transparent 144deg, ${color} 152deg, transparent 160deg, transparent 180deg, ${color} 188deg, transparent 196deg, transparent 216deg, ${color} 224deg, transparent 232deg, transparent 252deg, ${color} 260deg, transparent 268deg, transparent 288deg, ${color} 296deg, transparent 304deg, transparent 324deg, ${color} 332deg, transparent 340deg, transparent 360deg)`,
-          maskImage: "radial-gradient(circle, black 8%, transparent 68%)",
-          WebkitMaskImage: "radial-gradient(circle, black 8%, transparent 68%)",
-          opacity: 0.55,
-        }}
-        initial={{ opacity: 0, rotate: -20, scale: 0.7 }}
-        animate={{ opacity: 0.55, rotate: 360, scale: 1 }}
-        transition={{
-          opacity: { duration: 0.45 },
-          scale: { duration: 0.55 },
-          rotate: { duration: 18, repeat: Infinity, ease: "linear" },
-        }}
-      />
-
-      {/* Expanding shockwave rings */}
-      {[0, 1, 2].map((i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full border"
-          style={{
-            width: "28vmin",
-            height: "28vmin",
-            borderColor: color,
-            boxShadow: `0 0 24px ${color}`,
-          }}
-          initial={{ opacity: 0, scale: 0.4 }}
-          animate={{ opacity: [0, 0.55, 0], scale: [0.5, 2.4, 2.8] }}
-          transition={{
-            duration: 2.2,
-            repeat: Infinity,
-            delay: i * 0.55,
-            ease: "easeOut",
-          }}
-        />
-      ))}
     </div>
   );
 }
@@ -299,7 +259,7 @@ export default function Career() {
               onClick={closeModal}
             />
 
-            <RadiatingLight color={selected.glow} />
+            <SoftLight color={selected.glow} />
 
             <motion.div
               className="relative z-10 flex w-full max-w-[420px] flex-col items-center gap-5"
@@ -312,7 +272,7 @@ export default function Career() {
                 layoutId={`career-card-${selected.role}`}
                 className={`relative h-[460px] w-full overflow-hidden rounded-3xl border ${selected.border} bg-ai-950 shadow-2xl md:h-[500px]`}
                 style={{
-                  boxShadow: `0 30px 80px rgba(0,0,0,0.45), 0 0 60px ${selected.glow}`,
+                  boxShadow: `0 30px 80px rgba(0,0,0,0.45), 0 0 0 1px ${selected.glow}`,
                 }}
               >
                 <CareerCardFace pos={selected} expanded />

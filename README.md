@@ -31,7 +31,7 @@ Open [http://localhost:3000](http://localhost:3000). The site runs with no envir
 - `lib/navigation.ts` — the main menu.
 - `lib/portfolio/seed-data.ts` — the work list shown on `/works`; screenshots are in `public/sites`.
 - `lib/portfolio/local-images.json` — list of available screenshots, regenerated before every build by `scripts/generate-portfolio-images.mjs`.
-- `app/globals.css` — colours for the white (default) and space themes.
+- `app/globals.css` — the brand palette (navy #0B1220, blue #2563EB, white #F7F9FC) for the white (default) and dark themes.
 - `scripts/generate-icons.mjs` — rebuilds the favicon and app icons from `public/propile_avatar.png`.
 
 ## Environment variables (optional)

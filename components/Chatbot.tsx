@@ -40,7 +40,7 @@ export default function Chatbot() {
             transition={{ duration: 0.22 }}
             className="mb-3 w-[min(90vw,320px)] overflow-hidden rounded-2xl border border-line bg-popover shadow-2xl sm:mb-4 sm:w-[min(92vw,340px)]"
           >
-            <div className="bg-gradient-to-r from-shu-700 to-gold-600 px-4 py-3.5 text-white sm:px-5 sm:py-4">
+            <div className="bg-[#2563eb] px-4 py-3.5 text-white sm:px-5 sm:py-4">
               <p className="text-sm font-semibold">{t.chatbot.title}</p>
               <p className="mt-1 text-xs text-white/85">
                 {t.chatbot.subtitle}

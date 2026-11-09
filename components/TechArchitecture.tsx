@@ -286,9 +286,8 @@ export default function TechArchitecture() {
           <defs>
             {/* userSpaceOnUse: a perfectly straight line has a zero-height box and would lose a bounding-box gradient */}
             <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={layout.w} y2={layout.h}>
-              <stop offset="0%" stopColor="#2f6ff2" />
-              <stop offset="50%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#8b5cf6" />
+              <stop offset="0%" stopColor="#2563eb" />
+              <stop offset="100%" stopColor="#60a5fa" />
             </linearGradient>
           </defs>
 
@@ -374,14 +373,14 @@ export default function TechArchitecture() {
                 >
                   {isCore ? (
                     <span
-                      className="relative flex h-[var(--orb)] w-[var(--orb)] items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_26%,#8ab6ff_0%,#2f6ff2_42%,#5b3bd6_100%)] shadow-[0_0_36px_rgba(47,111,242,0.55),0_0_80px_rgba(139,92,246,0.35)] ring-1 ring-white/30 transition-transform duration-500 group-hover/node:scale-105 group-focus-visible/node:ring-2 group-focus-visible/node:ring-sky-300"
+                      className="relative flex h-[var(--orb)] w-[var(--orb)] items-center justify-center rounded-full bg-[#2563eb] shadow-[0_12px_32px_-12px_rgba(37,99,235,0.55)] ring-1 ring-white/30 transition-transform duration-500 group-hover/node:scale-105 group-focus-visible/node:ring-2 group-focus-visible/node:ring-sky-300"
                     >
                       <span aria-hidden className="arch-halo absolute inset-0 rounded-full border border-sky-400/60" />
-                      <span aria-hidden className="arch-halo arch-halo--late absolute inset-0 rounded-full border border-violet-400/50" />
+                      <span aria-hidden className="arch-halo arch-halo--late absolute inset-0 rounded-full border border-shu-400/50" />
                       {/* a light that circles the core */}
                       <span
                         aria-hidden
-                        className="absolute -inset-1.5 animate-[arch-spin_7s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(125,211,252,0.9)_60deg,transparent_140deg,transparent_200deg,rgba(167,139,250,0.9)_260deg,transparent_340deg)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1px))]"
+                        className="absolute -inset-1.5 animate-[arch-spin_7s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(147,197,253,0.7)_60deg,transparent_140deg)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1px))]"
                       />
                       <span
                         aria-hidden
@@ -393,7 +392,7 @@ export default function TechArchitecture() {
                     <span
                       className={`relative flex h-[var(--orb)] w-[var(--orb)] items-center justify-center rounded-2xl border bg-popover/90 backdrop-blur transition-[transform,box-shadow,border-color] duration-500 group-hover/node:-translate-y-0.5 group-focus-visible/node:ring-2 group-focus-visible/node:ring-sky-400 ${
                         state === "active" && engaged
-                          ? "-translate-y-0.5 scale-105 border-sky-400 shadow-[0_0_0_4px_rgba(56,189,248,0.14),0_14px_34px_-10px_rgba(47,111,242,0.55),0_0_28px_rgba(139,92,246,0.3)]"
+                          ? "-translate-y-0.5 scale-105 border-shu-500 shadow-[0_0_0_4px_rgba(37,99,235,0.12),0_14px_34px_-14px_rgba(11,18,32,0.35)]"
                           : state === "near"
                             ? "border-shu-300 shadow-[0_10px_26px_-12px_rgba(47,111,242,0.45)]"
                             : "border-line shadow-[0_8px_24px_-14px_rgba(11,23,48,0.35)]"
@@ -441,7 +440,7 @@ export default function TechArchitecture() {
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-[0_18px_50px_-30px_rgba(11,23,48,0.35)] md:p-7"
           >
-            <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-shu-500 via-sky-400 to-violet-500" />
+            <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-shu-500" />
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold tracking-[0.28em] text-accent uppercase">{activeLayer.title}</p>

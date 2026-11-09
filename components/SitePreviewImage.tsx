@@ -177,7 +177,7 @@ export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props
       <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-line-soft bg-surface px-3">
         <span className="h-2 w-2 rounded-full bg-line-strong transition-colors duration-300 group-hover:bg-shu-400" />
         <span className="h-2 w-2 rounded-full bg-line-strong transition-colors delay-75 duration-300 group-hover:bg-sky-400" />
-        <span className="h-2 w-2 rounded-full bg-line-strong transition-colors delay-150 duration-300 group-hover:bg-violet-400" />
+        <span className="h-2 w-2 rounded-full bg-line-strong transition-colors delay-150 duration-300 group-hover:bg-shu-400" />
         <span className="ml-2 min-w-0 truncate rounded-full bg-sunken px-2.5 py-0.5 text-[10px] tracking-wide text-faint">
           {siteName}
         </span>
@@ -222,10 +222,10 @@ export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props
 
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 bg-gradient-to-t from-[#060d1f]/80 via-[#060d1f]/35 to-transparent px-4 pt-12 pb-3 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 bg-gradient-to-t from-[#0b1220]/80 via-[#0b1220]/35 to-transparent px-4 pt-12 pb-3 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100"
         >
           <span className="truncate text-xs font-medium tracking-wide text-white/90">{siteName}</span>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm text-ai-950 shadow-[0_6px_20px_-6px_rgba(56,189,248,0.8)]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm text-ai-950 shadow-[0_6px_20px_-8px_rgba(11,18,32,0.6)]">
             ↗
           </span>
         </div>

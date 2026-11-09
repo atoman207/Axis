@@ -20,11 +20,10 @@ const ICON_PROPS = {
   strokeLinejoin: "round",
 } as const;
 
-function PlanetIcon() {
+function MoonIcon() {
   return (
     <svg {...ICON_PROPS} aria-hidden>
-      <circle cx="12" cy="12" r="7" />
-      <path d="M18.816 13.58c2.292 2.138 3.546 4 3.092 4.9c-.745 1.46-5.783-.259-11.255-3.838c-5.47-3.579-9.304-7.664-8.56-9.123c.464-.91 2.926-.444 5.803.805" />
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
     </svg>
   );
 }
@@ -38,7 +37,7 @@ function SunIcon() {
   );
 }
 
-/** Language switch (日本語 / English) and background switch (space / white). */
+/** Language switch (日本語 / English) and theme switch (dark / white). */
 export default function PreferenceControls({ className = "" }: { className?: string }) {
   const { lang, t, setLang } = useI18n();
   const { theme, setTheme } = useTheme();
@@ -100,7 +99,7 @@ export default function PreferenceControls({ className = "" }: { className?: str
             exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
             transition={{ duration: 0.2 }}
           >
-            {theme === "space" ? <PlanetIcon /> : <SunIcon />}
+            {theme === "space" ? <MoonIcon /> : <SunIcon />}
           </motion.span>
         </AnimatePresence>
       </button>

@@ -13,10 +13,6 @@ export default function About() {
 
   return (
     <section id="about" className="section-padding relative scroll-mt-20 overflow-hidden">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-shu-50 blur-[120px]" />
-      </div>
-
       <div className="relative mx-auto max-w-7xl px-6">
         <div ref={ref} className="mx-auto max-w-3xl text-left">
           <SectionHeading eyebrow="Message" title={t.about.title} className="mb-10" />

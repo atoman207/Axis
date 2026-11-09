@@ -32,7 +32,7 @@ export default function HomeServices() {
                 <Reveal delay={0.06 * i} y={40} className="h-full">
                   <TiltCard
                     max={6}
-                    className="group h-full border border-line bg-surface transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(47,111,242,0.6),0_16px_36px_-24px_rgba(139,92,246,0.5)]"
+                    className="group h-full border border-line bg-surface transition-shadow duration-500 hover:shadow-[0_24px_48px_-28px_rgba(11,18,32,0.35)]"
                   >
                     <Link
                       href="/service"
@@ -43,8 +43,8 @@ export default function HomeServices() {
                           className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
                           style={{ backgroundImage: `url(${service.bgSrc})` }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/92 via-[#060d1f]/70 to-[#060d1f]/30" />
-                        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_125%,rgba(47,111,242,0.5),rgba(139,92,246,0.18)_45%,transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1220]/92 via-[#0b1220]/70 to-[#0b1220]/30" />
+                        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_125%,rgba(37,99,235,0.3),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
                       </div>
 
                       <div className="relative z-10 flex h-full flex-col p-7 [transform-style:preserve-3d] md:p-8">
@@ -52,10 +52,10 @@ export default function HomeServices() {
                           <span className="text-xs font-semibold tracking-[0.2em] text-white/55 transition-colors duration-300 group-hover:text-sky-200">
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          {/* glow lives on the wrapper: a filter on the masked icon would be clipped by its own mask */}
+                          {/* the icon lifts off the card face in 3D */}
                           <span
                             aria-hidden
-                            className="flex transition-[filter] duration-500 [transform:translateZ(32px)] group-hover:drop-shadow-[0_0_10px_rgba(125,211,252,0.85)]"
+                            className="flex [transform:translateZ(32px)]"
                           >
                             <span
                               className="icon-mask h-6 w-6 opacity-90"

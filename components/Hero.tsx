@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import MaskLines from "@/components/motion/MaskLines";
@@ -20,7 +20,6 @@ const HERO_BADGES = [
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const frameRef = useRef(0);
   const { t } = useI18n();
   const reduced = useReducedMotion();
 
@@ -48,32 +47,12 @@ export default function Hero() {
     return () => video.removeEventListener("ended", play);
   }, [reduced]);
 
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    const section = sectionRef.current;
-    if (!section || event.pointerType !== "mouse") return;
-    const { clientX, clientY } = event;
-    cancelAnimationFrame(frameRef.current);
-    frameRef.current = requestAnimationFrame(() => {
-      const rect = section.getBoundingClientRect();
-      section.style.setProperty("--sx", `${clientX - rect.left}px`);
-      section.style.setProperty("--sy", `${clientY - rect.top}px`);
-      section.dataset.spotlight = "on";
-    });
-  };
-
-  const handlePointerLeave = () => {
-    cancelAnimationFrame(frameRef.current);
-    if (sectionRef.current) sectionRef.current.dataset.spotlight = "off";
-  };
-
   return (
     <section
       ref={sectionRef}
       id="home"
       data-hero-section
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#060d1f] pt-28 pb-16 md:h-[100vh] md:min-h-[640px] md:pt-20 md:pb-20 lg:pb-24"
+      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#0b1220] pt-28 pb-16 md:h-[100vh] md:min-h-[640px] md:pt-20 md:pb-20 lg:pb-24"
     >
       <motion.div
         aria-hidden
@@ -98,16 +77,11 @@ export default function Hero() {
       </motion.div>
 
       {/* navy scrim: keeps the copy readable over the footage in either theme */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#060d1f]/95 via-[#060d1f]/75 to-[#060d1f]/25" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#060d1f]/70 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1220]/95 via-[#0b1220]/75 to-[#0b1220]/25" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#0b1220]/70 to-transparent" />
 
-      {/* atmosphere: a faint engineering grid, slow blue/violet light, and a cursor spotlight */}
+      {/* atmosphere: a faint engineering grid */}
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="aurora absolute -left-[10%] top-[18%] h-[46vmax] w-[46vmax] rounded-full bg-shu-500/20 blur-[110px]" />
-        <div className="aurora aurora--slow absolute -bottom-[20%] left-[30%] h-[40vmax] w-[40vmax] rounded-full bg-violet-600/16 blur-[120px]" />
-      </div>
-      <div aria-hidden className="hero-spotlight pointer-events-none absolute inset-0 -z-10" />
 
       <motion.div
         className="mx-auto w-full max-w-7xl px-6"
@@ -116,7 +90,7 @@ export default function Hero() {
         <p className="font-en mb-7 flex items-center gap-4 text-[11px] font-medium tracking-[0.4em] text-sky-300 uppercase sm:text-xs">
           <motion.span
             aria-hidden
-            className="h-px w-10 origin-left bg-gradient-to-r from-sky-300 to-violet-400"
+            className="h-px w-10 origin-left bg-sky-300"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.9, delay: 0.1, ease: EASE_OUT }}
@@ -130,7 +104,7 @@ export default function Hero() {
           </motion.span>
         </p>
 
-        <h1 className="font-serif text-[2.35rem] font-semibold leading-[1.45] tracking-[0.08em] text-white [text-shadow:0_2px_24px_rgba(6,13,31,0.45)] sm:text-5xl sm:leading-[1.3] lg:text-[3.65rem] lg:leading-[1.28]">
+        <h1 className="font-serif text-[2.35rem] font-semibold leading-[1.45] tracking-[0.08em] text-white [text-shadow:0_2px_24px_rgba(11,18,32,0.45)] sm:text-5xl sm:leading-[1.3] lg:text-[3.65rem] lg:leading-[1.28]">
           <MaskLines lines={t.hero.title} trigger="mount" delay={0.25} stagger={0.14} />
         </h1>
 
@@ -190,7 +164,7 @@ export default function Hero() {
       >
         <span className="text-[10px] font-semibold tracking-[0.32em] text-white/55 [writing-mode:vertical-rl]">SCROLL</span>
         <span className="relative h-16 w-px overflow-hidden bg-white/15">
-          <span className="absolute inset-x-0 top-0 h-1/3 animate-[scroll-cue_2.2s_cubic-bezier(0.65,0,0.35,1)_infinite] bg-gradient-to-b from-transparent via-sky-300 to-violet-300" />
+          <span className="absolute inset-x-0 top-0 h-1/3 animate-[scroll-cue_2.2s_cubic-bezier(0.65,0,0.35,1)_infinite] bg-gradient-to-b from-transparent to-white/80" />
         </span>
       </motion.div>
 

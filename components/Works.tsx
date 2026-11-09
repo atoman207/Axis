@@ -2,12 +2,9 @@
 
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import HeroSphereClient from "@/components/HeroSphereClient";
 import ClipReveal from "@/components/motion/ClipReveal";
 import TiltCard from "@/components/motion/TiltCard";
-import SceneBoundary from "@/components/SceneBoundary";
-import { useWebGLSupport } from "@/lib/webgl";
-import { useI18n, useTheme } from "@/components/PreferencesProvider";
+import { useI18n } from "@/components/PreferencesProvider";
 import SitePreviewImage from "@/components/SitePreviewImage";
 import type { PortfolioData } from "@/lib/portfolio/types";
 import { OTHER_FILTER } from "@/lib/portfolio/types";
@@ -15,7 +12,7 @@ import { getCategoriesForFilter, isOtherCategory } from "@/lib/portfolio/utils";
 
 const ALL_FILTER = "all";
 
-// A solid sky outline is too loud on the dark sky, so it softens in the space theme.
+// A solid outline is too loud on the dark theme, so it softens there.
 const GOLD_BORDER = "border-gold-300 space:border-gold-300/30";
 
 function filterTabClass(isActive: boolean) {
@@ -56,8 +53,6 @@ export default function Works({ portfolio }: Props) {
   const [activeFilter, setActiveFilter] = useState(ALL_FILTER);
   const [searchQuery, setSearchQuery] = useState("");
   const { t } = useI18n();
-  const { theme } = useTheme();
-  const webgl = useWebGLSupport();
 
   const { skillCategories, totalProjectCount, otherProjectCount } = portfolio;
 
@@ -76,15 +71,6 @@ export default function Works({ portfolio }: Props) {
 
   return (
     <section id="works" className="relative scroll-mt-20">
-      {/* the orbiting globe belongs to the space theme; the white theme keeps the list plain */}
-      {theme === "space" && webgl && (
-        <div aria-hidden className="pointer-events-none sticky top-0 z-0 -mb-[100vh] h-screen w-full">
-          <SceneBoundary>
-            <HeroSphereClient />
-          </SceneBoundary>
-        </div>
-      )}
-
       <div ref={ref} className="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-20 md:pt-16 md:pb-28">
 
         <motion.div
@@ -194,7 +180,7 @@ export default function Works({ portfolio }: Props) {
                     >
                       <div>
                         <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-accent-alt">
-                          <span aria-hidden className="h-px w-6 bg-gradient-to-r from-sky-400 to-violet-500" />
+                          <span aria-hidden className="h-px w-6 bg-shu-500" />
                           {isOtherCategory(category) ? "Other" : "Skill"}
                         </p>
                         <h3 className="text-xl md:text-2xl font-bold text-sumi">{category.label}</h3>
@@ -219,7 +205,7 @@ export default function Works({ portfolio }: Props) {
                               href={`/go/${site.id}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-gold-400 hover:shadow-[0_26px_50px_-28px_rgba(47,111,242,0.55),0_14px_30px_-22px_rgba(139,92,246,0.45)] focus-visible:outline-none"
+                              className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-gold-400 hover:shadow-[0_24px_48px_-28px_rgba(11,18,32,0.35)] focus-visible:outline-none"
                             >
                               <SitePreviewImage
                                 url={site.url}

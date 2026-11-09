@@ -42,7 +42,7 @@ export default function Header() {
         <motion.span
           aria-hidden
           style={{ scaleX: progress }}
-          className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-shu-500 via-sky-400 to-violet-500"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-shu-500"
         />
         <div className="mx-auto flex h-16 max-w-screen-2xl items-center justify-between px-4 sm:h-18 sm:px-6 md:px-8 lg:h-20">
           <Link href="/" aria-label={t.header.home} className="flex items-center flex-shrink-0">

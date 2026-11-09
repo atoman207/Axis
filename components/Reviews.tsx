@@ -100,10 +100,6 @@ export default function Reviews() {
 
   return (
     <section id="reviews" className="section-padding relative overflow-hidden bg-band">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-shu-100/40 blur-[110px]" />
-      </div>
-
       <div ref={ref} className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-12 text-center sm:mb-14">
           <SectionEyebrow align="center">Reviews</SectionEyebrow>

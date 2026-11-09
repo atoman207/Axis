@@ -125,12 +125,6 @@ function FloatingTechField({ items }: { items: TechItem[] }) {
       ref={ref}
       className={`tech-field relative mb-24 h-[380px] overflow-hidden sm:h-[440px] md:h-[520px] ${visible ? "is-visible" : ""}`}
     >
-      {/* soft light pooling behind the icons */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="aurora absolute left-[12%] top-[20%] h-64 w-64 rounded-full bg-shu-400/15 blur-[90px]" />
-        <div className="aurora aurora--slow absolute right-[10%] bottom-[12%] h-72 w-72 rounded-full bg-violet-500/12 blur-[100px]" />
-      </div>
-
       {items.map((tech, index) => {
         const seed = seeds[index];
         return (
@@ -182,7 +176,6 @@ export default function Technology() {
   return (
     <section id="technology" className="section-padding relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
-      <div className="absolute top-0 right-0 h-[400px] w-[400px] rounded-full bg-shu-100/40 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="mb-12 text-center md:mb-14">

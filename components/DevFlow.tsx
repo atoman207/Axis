@@ -34,7 +34,7 @@ function offsetWithin(el: HTMLElement, ancestor: HTMLElement) {
 }
 
 /**
- * The seven development stages joined by a glowing line that fills as you scroll —
+ * The seven development stages joined by a line that fills as you scroll —
  * left to right on desktop, top to bottom on phones — lighting each stage it reaches.
  */
 export default function DevFlow() {
@@ -132,7 +132,7 @@ export default function DevFlow() {
           >
             <span
               data-node
-              className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-popover transition-[border-color,box-shadow,transform] duration-500 group-hover:-translate-y-0.5 group-data-[reached]:border-sky-400 group-data-[reached]:shadow-[0_0_0_4px_rgba(56,189,248,0.14),0_0_24px_rgba(139,92,246,0.45)] lg:h-14 lg:w-14"
+              className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-popover transition-[border-color,box-shadow,transform] duration-500 group-hover:-translate-y-0.5 group-data-[reached]:border-shu-500 group-data-[reached]:shadow-[0_0_0_4px_rgba(37,99,235,0.12)] lg:h-14 lg:w-14"
             >
               {/* one ring of light the moment the line arrives */}
               <span
@@ -144,7 +144,7 @@ export default function DevFlow() {
                 className="icon-mask h-5 w-5 opacity-45 transition-opacity duration-500 group-data-[reached]:opacity-100 lg:h-6 lg:w-6"
                 style={{ "--icon": `url(${stage.icon})` } as CSSProperties}
               />
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-line bg-popover text-[9px] leading-none font-bold text-faint transition-colors duration-500 group-data-[reached]:border-transparent group-data-[reached]:bg-gradient-to-br group-data-[reached]:from-shu-500 group-data-[reached]:to-violet-500 group-data-[reached]:text-white">
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-line bg-popover text-[9px] leading-none font-bold text-faint transition-colors duration-500 group-data-[reached]:border-transparent group-data-[reached]:bg-shu-600 group-data-[reached]:text-white">
                 {i + 1}
               </span>
             </span>

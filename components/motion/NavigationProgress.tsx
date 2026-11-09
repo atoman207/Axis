@@ -31,7 +31,7 @@ function settle(bar: HTMLElement) {
 }
 
 /**
- * A thin blue→violet light along the top of the viewport while a page loads:
+ * A thin brand-blue line along the top of the viewport while a page loads:
  * it starts on the click, eases toward the end, and completes when the route changes.
  */
 export default function NavigationProgress() {
@@ -121,7 +121,7 @@ export default function NavigationProgress() {
     <div
       ref={barRef}
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-shu-500 via-sky-400 to-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.7),0_0_4px_rgba(56,189,248,0.9)]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[#2563eb]"
       style={{ transform: "scaleX(0)", opacity: 0 }}
     />
   );
