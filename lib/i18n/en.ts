@@ -984,6 +984,9 @@ const en: Dictionary = {
     contact: "Contact & Links",
     contactButton: "Contact form",
     lancers: "Lancers profile",
+    lancersVerified: "Verified freelancer",
+    lancersBadge: "Lancers Certified Lancer",
+    lancersNote: "All inquiries and contract matters are handled through our Lancers account.",
     privacy: "Privacy Policy",
   },
 

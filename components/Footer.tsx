@@ -9,12 +9,14 @@ import { NAV_ITEMS } from "@/lib/navigation";
 
 const contactChannels = [
   {
-    name: "Email",
-    href: null,
-    icon: "/icons/mail.svg",
+    // Lancers' own 認定ランサー rank badge, as shown on the profile — the channel for all inquiries and contracts
+    name: "Lancers",
+    verified: true,
+    href: COMPANY.lancersUrl,
+    icon: "/icons/lancers-badge-authorized.svg",
     chip: "bg-white",
-    iconClass: "h-5 w-5 object-contain",
-    external: false,
+    iconClass: "h-7 w-7 object-contain",
+    external: true,
   },
   {
     name: "Chatwork",
@@ -125,60 +127,40 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label={t.footer.lancers}
               title={t.footer.lancers}
-              className="group mt-5 flex w-fit items-center gap-3"
+              className="group mt-5 flex w-fit flex-wrap items-center gap-x-3 gap-y-2"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={COMPANY.logo}
-                alt={t.footer.lancers}
-                className="h-12 w-12 rounded-full object-cover ring-1 ring-white/20 transition group-hover:ring-white/50 group-hover:scale-105"
-                draggable={false}
-              />
-              <span className="text-sm text-white/85 transition-colors group-hover:text-white">
+              <span className="inline-flex items-center gap-1.5 text-sm text-white/85 underline decoration-white/30 underline-offset-4 transition-colors group-hover:text-white group-hover:decoration-white">
                 {t.footer.lancers}
+                <ExternalIcon />
+              </span>
+              {/* the account is a verified (identity-checked) freelancer on Lancers */}
+              <span className="inline-flex items-center gap-1 rounded-full border border-sky-300/50 bg-sky-300/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-sky-200">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
+                  <path d="m8.8 12.2 2.2 2.2 4.2-4.4" />
+                </svg>
+                {t.footer.lancersVerified}
               </span>
             </a>
 
+            <p className="mt-3 max-w-sm text-xs leading-relaxed text-white/65">{t.footer.lancersNote}</p>
+
             <div className="mt-6 flex flex-wrap items-center gap-3">
               {contactChannels.map((channel) => {
-                const chipClass = `flex h-10 w-10 items-center justify-center rounded-lg shadow-sm ${channel.chip}`;
-                const icon = (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={channel.icon}
-                    alt={channel.name}
-                    className={channel.iconClass}
-                    draggable={false}
-                  />
-                );
-
-                // Email is display-only for now (no mailto)
-                if (!channel.href) {
-                  return (
-                    <span
-                      key={channel.name}
-                      role="img"
-                      aria-label={channel.name}
-                      title={channel.name}
-                      className={`${chipClass} cursor-default`}
-                    >
-                      {icon}
-                    </span>
-                  );
-                }
-
+                const label = "verified" in channel ? t.footer.lancersBadge : channel.name;
                 return (
                   <a
                     key={channel.name}
                     href={channel.href}
-                    aria-label={channel.name}
-                    title={channel.name}
+                    aria-label={label}
+                    title={label}
                     {...(channel.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className={`${chipClass} transition hover:scale-105`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-lg shadow-sm transition hover:scale-105 ${channel.chip}`}
                   >
-                    {icon}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={channel.icon} alt={label} className={channel.iconClass} draggable={false} />
                   </a>
                 );
               })}

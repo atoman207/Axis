@@ -966,6 +966,9 @@ const ja = {
     contact: "お問い合わせ・リンク",
     contactButton: "お問い合わせフォーム",
     lancers: "Lancers プロフィール",
+    lancersVerified: "本人確認済みフリーランサー",
+    lancersBadge: "Lancers 認定ランサー",
+    lancersNote: "お問い合わせ・ご契約に関するやり取りは、すべてLancersアカウントを通じて行っております。",
     privacy: "プライバシーポリシー",
   },
 
