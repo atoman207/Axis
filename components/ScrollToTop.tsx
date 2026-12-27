@@ -11,14 +11,15 @@ export default function ScrollToTop() {
   const { t } = useI18n();
 
   useEffect(() => {
-    setVisible(false);
-
     const hero = document.querySelector("[data-hero-section]");
     if (!hero) {
       const handleScroll = () => setVisible(window.scrollY > 400);
-      handleScroll();
+      const frame = window.requestAnimationFrame(handleScroll);
       window.addEventListener("scroll", handleScroll, { passive: true });
-      return () => window.removeEventListener("scroll", handleScroll);
+      return () => {
+        window.cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", handleScroll);
+      };
     }
 
     const observer = new IntersectionObserver(

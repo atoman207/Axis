@@ -26,7 +26,7 @@ export async function POST(request: Request, { params }: Ctx) {
   if (!verifyAdminKey(request)) return unauthorizedResponse();
 
   const path = (await params).path ?? [];
-  const [resource, id] = path;
+  const [resource] = path;
 
   try {
     if (resource === "setup-schema" && path.length === 1) {

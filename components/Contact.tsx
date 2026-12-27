@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useI18n } from "@/components/PreferencesProvider";
 import SectionEyebrow from "@/components/SectionEyebrow";
@@ -26,11 +26,18 @@ export default function Contact() {
   const [submitError, setSubmitError] = useState("");
   // set when mail isn't configured on the server, so the error can point to Lancers instead
   const [mailUnavailable, setMailUnavailable] = useState(false);
-  const [formStartedAt, setFormStartedAt] = useState(() => Date.now());
+  const [formStartedAt, setFormStartedAt] = useState(0);
   const { lang, t } = useI18n();
   const c = t.contact;
 
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormData>();
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setFormStartedAt(Date.now());
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [submitted]);
 
   const onSubmit = async (data: FormData) => {
     setSubmitError("");
@@ -61,7 +68,6 @@ export default function Contact() {
 
       setSubmitted(true);
       reset();
-      setFormStartedAt(Date.now());
     } catch {
       setSubmitError(c.sendFailed);
     }

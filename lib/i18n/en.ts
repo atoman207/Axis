@@ -389,21 +389,24 @@ const en: Dictionary = {
   },
 
   team: {
-    title: "Development Team",
-    lead: "Development is handled by one male engineer and one female designer — a small team you deal with directly, from the first conversation through design and implementation.",
-    headcount: "1 member",
+    title: "Our Team",
+    lead: "AXIS is a team of three. From contracts through architecture, development and design, a small team you deal with directly takes care of your project.",
+    groupPhotoAlt: "The three members of AXIS",
     members: {
-      engineer: {
-        role: "Engineer",
-        gender: "Male",
-        body: "Handles requirements and architecture, frontend and backend development, AI implementation, infrastructure, and operations after launch.",
+      ceo: {
+        role: "Representative Director & CEO",
+        body: "Your point of contact for contracts and estimates, and in charge of marketing. Listens to what you need and oversees each project as a whole.",
+        areas: ["Contracts & estimates", "Marketing", "Project contact"],
+      },
+      cto: {
+        role: "CTO",
+        body: "Leads all development: requirements and architecture, frontend and backend development, AI implementation, infrastructure, and operations after launch.",
         areas: ["Requirements & architecture", "Web & SaaS development", "Generative AI & RAG", "Cloud & infrastructure", "Operations & maintenance"],
       },
       designer: {
         role: "Designer",
-        gender: "Female",
-        body: "Handles information design, UI/UX design, website and landing-page design, and design-system upkeep.",
-        areas: ["UI/UX design", "Website & landing-page design", "Wireframes & prototypes", "Design systems"],
+        body: "Handles UI/UX design and animation — from information design and screen design to motion — creating experiences that are easy to use and memorable.",
+        areas: ["UI/UX design", "Website & landing-page design", "Animation & motion", "Design systems"],
       },
     },
   },

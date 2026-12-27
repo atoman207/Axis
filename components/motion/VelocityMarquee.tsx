@@ -5,13 +5,13 @@ import {
   useAnimationFrame,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
 } from "framer-motion";
 import { Fragment, useRef, type ReactNode } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 /** Wrap `value` into [min, max) — keeps the track looping without ever jumping visibly. */
 function wrap(min: number, max: number, value: number) {
@@ -34,7 +34,7 @@ type RowProps = {
 function MarqueeRow({ items, baseVelocity, className = "", separator }: RowProps) {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { margin: "100px" });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();

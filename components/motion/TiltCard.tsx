@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring, type HTMLMotionProps } from "framer-motion";
+import { motion, useSpring, type HTMLMotionProps } from "framer-motion";
 import { useRef, type PointerEvent, type ReactNode } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 type Props = Omit<HTMLMotionProps<"div">, "style" | "children"> & {
   children?: ReactNode;
@@ -20,7 +21,7 @@ const SPRING = { stiffness: 240, damping: 22, mass: 0.6 };
 export default function TiltCard({ max = 7, className = "", children, onPointerMove, onPointerLeave, ...rest }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const rotateX = useSpring(0, SPRING);
   const rotateY = useSpring(0, SPRING);
 

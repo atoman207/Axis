@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getSiteName } from "@/lib/portfolio/utils";
 import type { PortfolioCategory, PortfolioData, PortfolioSite } from "@/lib/portfolio/types";
 
 const ADMIN_KEY_STORAGE = "hirai-admin-key";
+const ADMIN_KEY_EVENT = "hirai-admin-key";
 
 function getAdminHeaders() {
   const key = sessionStorage.getItem(ADMIN_KEY_STORAGE);
@@ -12,6 +13,21 @@ function getAdminHeaders() {
     "Content-Type": "application/json",
     "x-admin-key": key ?? "",
   };
+}
+
+function subscribeAdminKey(onChange: () => void) {
+  window.addEventListener(ADMIN_KEY_EVENT, onChange);
+  return () => window.removeEventListener(ADMIN_KEY_EVENT, onChange);
+}
+
+function getStoredAdminKey() {
+  return sessionStorage.getItem(ADMIN_KEY_STORAGE) ?? "";
+}
+
+function setStoredAdminKey(key: string | null) {
+  if (key) sessionStorage.setItem(ADMIN_KEY_STORAGE, key);
+  else sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+  window.dispatchEvent(new Event(ADMIN_KEY_EVENT));
 }
 
 type SiteFormState = {
@@ -31,7 +47,8 @@ type CategoryFormState = {
 
 export default function HiraiAdmin() {
   const [adminKey, setAdminKey] = useState("");
-  const [authenticated, setAuthenticated] = useState(false);
+  const storedAdminKey = useSyncExternalStore(subscribeAdminKey, getStoredAdminKey, () => "");
+  const authenticated = storedAdminKey.length > 0;
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -72,7 +89,7 @@ export default function HiraiAdmin() {
     }
   };
 
-  const loadPortfolio = async () => {
+  const loadPortfolio = useCallback(async () => {
     setLoading(true);
     setMessage("");
     try {
@@ -80,9 +97,11 @@ export default function HiraiAdmin() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Failed to load portfolio");
       setPortfolio(data);
-      if (!siteForm.category_id && data.categories[0]) {
-        setSiteForm((current) => ({ ...current, category_id: data.categories[0].id }));
-      }
+      setSiteForm((current) =>
+        !current.category_id && data.categories[0]
+          ? { ...current, category_id: data.categories[0].id }
+          : current
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to load portfolio";
       setMessage(message);
@@ -92,29 +111,23 @@ export default function HiraiAdmin() {
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    const savedKey = sessionStorage.getItem(ADMIN_KEY_STORAGE);
-    if (savedKey) {
-      setAdminKey(savedKey);
-      setAuthenticated(true);
-    }
   }, []);
 
   useEffect(() => {
-    if (authenticated) void loadPortfolio();
-  }, [authenticated]);
+    if (!authenticated) return;
+    const timer = window.setTimeout(() => {
+      void loadPortfolio();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [authenticated, loadPortfolio]);
 
   const handleLogin = (event: React.FormEvent) => {
     event.preventDefault();
-    sessionStorage.setItem(ADMIN_KEY_STORAGE, adminKey.trim());
-    setAuthenticated(true);
+    setStoredAdminKey(adminKey.trim());
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem(ADMIN_KEY_STORAGE);
-    setAuthenticated(false);
+    setStoredAdminKey(null);
     setAdminKey("");
     setPortfolio(null);
   };

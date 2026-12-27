@@ -8,6 +8,7 @@ import PreferenceControls from "@/components/PreferenceControls";
 import { useI18n } from "@/components/PreferencesProvider";
 import SiteButton from "@/components/SiteButton";
 import SiteLogo from "@/components/SiteLogo";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { NAV_ITEMS } from "@/lib/navigation";
 
 // Contact is the button on the right, not a text link.
@@ -49,7 +50,8 @@ export default function Header() {
             <SiteLogo eager />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-7 ml-auto">
+          {/* English also carries the WhatsApp number, so its menu sits tighter until there is room */}
+          <nav className={`hidden xl:flex items-center ml-auto ${showJa ? "gap-7" : "gap-4 min-[1400px]:gap-7"}`}>
             {textLinks.map((item) => (
               <Link
                 key={item.key}
@@ -74,7 +76,10 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 xl:ml-7">
+          <div className={`ml-auto flex items-center gap-2 ${showJa ? "xl:ml-7" : "xl:ml-3"}`}>
+            {/* icon alone on phones; the number is in the menu there */}
+            {lang === "en" && <WhatsAppLink className="p-2 text-sm" numberClassName="hidden md:inline" />}
+
             <PreferenceControls className="hidden min-[520px]:flex" />
 
             <div className="hidden xl:block">
@@ -129,6 +134,16 @@ export default function Header() {
                 {t.header.contact}
               </SiteButton>
             </motion.div>
+            {lang === "en" && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.45 }}
+                className="md:hidden"
+              >
+                <WhatsAppLink className="p-2 text-base" />
+              </motion.div>
+            )}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

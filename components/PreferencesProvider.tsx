@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
 import { dictionaries, type Dictionary } from "@/lib/i18n/dictionaries";
@@ -34,15 +34,22 @@ type Preferences = {
 const PreferencesContext = createContext<Preferences | null>(null);
 
 const REVEAL_CLASS = "theme-reveal";
+const PREF_EVENT = "axis-preferences";
 
 function savePreference(name: string, value: string) {
   document.cookie = `${name}=${value}; path=/; max-age=${PREFERENCE_MAX_AGE}; samesite=lax`;
+  window.dispatchEvent(new Event(PREF_EVENT));
 }
 
 function readCookie(name: string) {
   if (typeof document === "undefined") return undefined;
   const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
   return match ? decodeURIComponent(match[1]) : undefined;
+}
+
+function subscribePreferences(onChange: () => void) {
+  window.addEventListener(PREF_EVENT, onChange);
+  return () => window.removeEventListener(PREF_EVENT, onChange);
 }
 
 type Props = {
@@ -52,21 +59,24 @@ type Props = {
 };
 
 export default function PreferencesProvider({ initialLang, initialTheme, children }: Props) {
-  const [lang, setLangState] = useState(initialLang);
-  const [theme, setThemeState] = useState(initialTheme);
+  // Server HTML stays on the defaults; cookies apply after hydration so the tree can stay static.
+  const lang = useSyncExternalStore(
+    subscribePreferences,
+    () => parseLang(readCookie(LANG_COOKIE)),
+    () => initialLang
+  );
+  const theme = useSyncExternalStore(
+    subscribePreferences,
+    () => parseTheme(readCookie(THEME_COOKIE)),
+    () => initialTheme
+  );
 
-  // Hydrate from cookies after mount (server stays static / cookie-free).
   useEffect(() => {
-    const nextLang = parseLang(readCookie(LANG_COOKIE));
-    const nextTheme = parseTheme(readCookie(THEME_COOKIE));
-    setLangState(nextLang);
-    setThemeState(nextTheme);
-    document.documentElement.lang = nextLang;
-    document.documentElement.dataset.theme = nextTheme;
-  }, []);
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.theme = theme;
+  }, [lang, theme]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     savePreference(LANG_COOKIE, next);
     document.documentElement.lang = next;
   }, []);
@@ -74,11 +84,9 @@ export default function PreferencesProvider({ initialLang, initialTheme, childre
   const setTheme = useCallback((next: Theme, origin?: Point) => {
     const root = document.documentElement;
     const apply = () => {
-      setThemeState(next);
+      savePreference(THEME_COOKIE, next);
       root.dataset.theme = next;
     };
-
-    savePreference(THEME_COOKIE, next);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (typeof document.startViewTransition !== "function" || reducedMotion) {

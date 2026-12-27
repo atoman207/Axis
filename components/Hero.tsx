@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import MaskLines from "@/components/motion/MaskLines";
 import WaveEdge from "@/components/motion/WaveEdge";
 import { useI18n } from "@/components/PreferencesProvider";
 import SiteButton from "@/components/SiteButton";
 import { EASE_OUT } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 const HERO_BADGES = [
   "/sites/badge/badge1.png",
@@ -21,7 +22,7 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const { t } = useI18n();
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   // Scrolling away: the footage pushes in slightly while the copy drifts up and fades.
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });

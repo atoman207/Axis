@@ -86,8 +86,13 @@ export default function SiteButton(props: LinkProps | NativeButtonProps) {
   }
 
   const buttonProps = props as NativeButtonProps;
-  const { children, type = "button", ...rest } = buttonProps;
-  const { tone: _tone, hideArrow: _hide, className: _cls, ...domProps } = rest;
+  const { children, type = "button" } = buttonProps;
+  const domProps = { ...buttonProps } as NativeButtonProps & Record<string, unknown>;
+  delete domProps.children;
+  delete domProps.type;
+  delete domProps.tone;
+  delete domProps.hideArrow;
+  delete domProps.className;
 
   return (
     <button type={type} {...domProps} className={cls}>

@@ -57,29 +57,27 @@ function isMostlyBlankImage(img: HTMLImageElement) {
 
 export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [candidates, setCandidates] = useState<string[]>([]);
+  const requestKey = `${url}::${imageUrl ?? ""}`;
+  const [activeKey, setActiveKey] = useState(requestKey);
+  const [candidates, setCandidates] = useState<string[]>(() => (imageUrl ? [imageUrl] : []));
   const [candidateIndex, setCandidateIndex] = useState(0);
   const [hasError, setHasError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!imageUrl);
   const retryCountRef = useRef(0);
   const siteName = getSiteName(url);
   const imageSrc = candidates[candidateIndex] ?? "";
 
-  useEffect(() => {
-    setCandidates([]);
+  // Reset when the site or its screenshot changes, without a setState-in-effect cascade.
+  if (activeKey !== requestKey) {
+    setActiveKey(requestKey);
+    setCandidates(imageUrl ? [imageUrl] : []);
     setCandidateIndex(0);
     setHasError(false);
-    setIsLoading(true);
-    retryCountRef.current = 0;
-
-    if (imageUrl) {
-      setCandidates([imageUrl]);
-      setCandidateIndex(0);
-      setIsLoading(false);
-    }
-  }, [url, imageUrl]);
+    setIsLoading(!imageUrl);
+  }
 
   useEffect(() => {
+    retryCountRef.current = 0;
     if (imageUrl) return;
 
     const element = containerRef.current;

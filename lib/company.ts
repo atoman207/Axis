@@ -11,6 +11,12 @@ export const COMPANY = {
   lancersLabel: "lancers.jp/profile/axis1144",
 } as const;
 
+/** WhatsApp contact, shown in the English version only. wa.me takes the number as digits alone. */
+export const WHATSAPP = {
+  number: "+81 70-9409-9711",
+  url: "https://wa.me/817094099711",
+} as const;
+
 // The pin is placed by street address; the floor is left out so Google resolves the building.
 const MAP_QUERY = encodeURIComponent("東京都港区浜松町2-2-15");
 

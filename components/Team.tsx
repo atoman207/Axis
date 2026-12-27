@@ -1,61 +1,68 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import Image from "next/image";
 import { useI18n } from "@/components/PreferencesProvider";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import { TEAM_GROUP_PHOTO, TEAM_MEMBERS } from "@/lib/team";
 
-function lucide(name: string) {
-  return `https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/${name}.svg`;
-}
-
-/** The people who do the work, by role. `label` is the English eyebrow shown in every language. */
-const members = [
-  { id: "engineer", label: "Engineer", icon: lucide("code-xml") },
-  { id: "designer", label: "Designer", icon: lucide("palette") },
-] as const;
-
+/** The three members as photo cards, with the team photo above them once there is one. */
 export default function Team() {
   const { t } = useI18n();
 
   return (
     <section id="team" className="section-padding relative scroll-mt-20 bg-band">
-      <div className="mx-auto max-w-5xl px-6">
+      <div className="mx-auto max-w-6xl px-6">
         <SectionHeading eyebrow="Team" title={t.team.title} lead={t.team.lead} className="mb-12" />
 
-        <ul className="grid gap-6 md:grid-cols-2">
-          {members.map((member, i) => {
+        {TEAM_GROUP_PHOTO && (
+          <Reveal className="relative mb-10 aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-ai-950 md:mb-14">
+            <Image
+              src={TEAM_GROUP_PHOTO}
+              alt={t.team.groupPhotoAlt}
+              fill
+              sizes="(min-width: 1152px) 1104px, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
+        )}
+
+        <ul className="grid gap-6 md:grid-cols-3">
+          {TEAM_MEMBERS.map((member, i) => {
             const text = t.team.members[member.id];
             return (
               <li key={member.id}>
-                <Reveal delay={0.08 * i} className="h-full rounded-3xl border border-line bg-surface p-7 shadow-sm md:p-9">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full border border-shu-100 bg-shu-50">
-                      <span
-                        aria-hidden="true"
-                        className="icon-mask h-6 w-6 opacity-80"
-                        style={{ "--icon": `url(${member.icon})` } as CSSProperties}
+                <Reveal delay={0.08 * i} className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+                  <div className="relative aspect-square overflow-hidden bg-ai-950">
+                    {member.photo ? (
+                      <Image
+                        src={member.photo}
+                        alt={`${member.name} — ${text.role}`}
+                        fill
+                        sizes="(min-width: 768px) 360px, 100vw"
+                        className="object-cover"
                       />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-medium tracking-[0.3em] text-accent uppercase">{member.label}</p>
-                      <h3 className="mt-1 text-xl font-bold text-sumi">{text.role}</h3>
-                    </div>
-                    <div className="ml-auto flex flex-shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center">
-                      <span className="rounded-full border border-line-strong px-3 py-1 text-xs text-ink-soft">{text.gender}</span>
-                      <span className="rounded-full bg-ai-950 px-3 py-1 text-xs font-semibold text-white space:bg-shu-600">{t.team.headcount}</span>
-                    </div>
+                    ) : (
+                      // until a photo is supplied: the member's initial on navy
+                      <div aria-hidden className="grid-bg-dark absolute inset-0 flex items-center justify-center">
+                        <span className="font-serif text-7xl font-semibold text-white/85">{member.name.charAt(0)}</span>
+                      </div>
+                    )}
                   </div>
 
-                  <p className="mt-6 text-sm leading-loose text-ink-soft">{text.body}</p>
-
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {text.areas.map((area) => (
-                      <li key={area} className="rounded-full border border-shu-100 bg-shu-50 px-3 py-1.5 text-xs text-accent-strong">
-                        {area}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="flex flex-1 flex-col p-6 md:p-7">
+                    <p className="font-en text-[11px] font-medium tracking-[0.3em] text-accent uppercase">{member.label}</p>
+                    <h3 className="mt-2 text-2xl font-bold text-sumi">{member.name}</h3>
+                    <p className="mt-1 text-sm text-muted">{text.role}</p>
+                    <p className="mt-5 text-sm leading-loose text-ink-soft">{text.body}</p>
+                    <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                      {text.areas.map((area) => (
+                        <li key={area} className="rounded-full border border-shu-100 bg-shu-50 px-3 py-1.5 text-xs text-accent-strong">
+                          {area}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </Reveal>
               </li>
             );

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { useRef } from "react";
 import MaskLines from "@/components/motion/MaskLines";
@@ -8,6 +8,7 @@ import { useI18n } from "@/components/PreferencesProvider";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import { EASE_OUT } from "@/lib/motion";
 import type { PageKey } from "@/lib/i18n/dictionaries";
+import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 // English eyebrow shown above the localized title, in both languages.
 const EYEBROWS: Record<PageKey, string> = {
@@ -34,7 +35,7 @@ export default function PageHeader({ page, backgroundImage }: Props) {
 
   // The photo drifts slower than the page while the header scrolls away.
   const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
 
