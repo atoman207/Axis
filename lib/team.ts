@@ -8,7 +8,7 @@ import { COMPANY } from "@/lib/company";
  * and the group photo is not shown at all.
  */
 export const TEAM_MEMBERS = [
-  { id: "ceo", label: "CEO", name: COMPANY.representative, photo: "/team/ceo.png" as string | null },
+  { id: "ceo", label: "CEO", name: COMPANY.representative, photo: "/CEO.png" as string | null },
   { id: "cto", label: "CTO", name: "水藤 飛来", photo: "/team/cto.png" as string | null },
   { id: "designer", label: "Designer", name: "村上 晴香", photo: "/team/designer.png" as string | null },
 ] as const;
