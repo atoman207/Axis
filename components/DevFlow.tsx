@@ -2,22 +2,20 @@
 
 import { motion } from "framer-motion";
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import MaskLines from "@/components/motion/MaskLines";
 import { useI18n } from "@/components/PreferencesProvider";
-import Reveal from "@/components/Reveal";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import SectionHeading from "@/components/SectionHeading";
 import { useGsap } from "@/lib/gsap";
 import { EASE_OUT } from "@/lib/motion";
 import { lucide } from "@/lib/tech-icons";
 
 const STAGES = [
-  { key: "requirement",  step: "01", title: "Requirement",  icon: lucide("clipboard-list") },
-  { key: "architecture", step: "02", title: "Architecture", icon: lucide("network") },
-  { key: "design",       step: "03", title: "Design",       icon: lucide("palette") },
-  { key: "development",  step: "04", title: "Development",  icon: lucide("code-xml") },
-  { key: "testing",      step: "05", title: "Testing",      icon: lucide("shield-check") },
-  { key: "deployment",   step: "06", title: "Deployment",   icon: lucide("rocket") },
-  { key: "maintenance",  step: "07", title: "Maintenance",  icon: lucide("wrench") },
+  { key: "requirement", title: "Requirement",  icon: lucide("clipboard-list") },
+  { key: "architecture", title: "Architecture", icon: lucide("network") },
+  { key: "design", title: "Design",       icon: lucide("palette") },
+  { key: "development", title: "Development",  icon: lucide("code-xml") },
+  { key: "testing", title: "Testing",      icon: lucide("shield-check") },
+  { key: "deployment", title: "Deployment",   icon: lucide("rocket") },
+  { key: "maintenance", title: "Maintenance",  icon: lucide("wrench") },
 ] as const;
 
 /** Layout position of `el` inside `ancestor`, ignoring transforms (entrance animations move things). */
@@ -35,7 +33,7 @@ function offsetWithin(el: HTMLElement, ancestor: HTMLElement) {
 
 /**
  * The seven development stages joined by a line that fills as you scroll —
- * left to right on desktop, top to bottom on phones — lighting each stage it reaches.
+ * left to right on desktop, top to bottom on phones — inking each stage it reaches.
  */
 export default function DevFlow() {
   const { t } = useI18n();
@@ -104,17 +102,9 @@ export default function DevFlow() {
 
   return (
     <div>
-      <div className="mb-12 text-center md:mb-16">
-        <SectionEyebrow align="center">Development Flow</SectionEyebrow>
-        <h3 className="text-2xl font-bold text-sumi md:text-3xl">
-          <MaskLines lines={[t.technology.flowTitle]} delay={0.08} />
-        </h3>
-        <Reveal delay={0.2} y={14}>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-loose text-muted">{t.technology.flowLead}</p>
-        </Reveal>
-      </div>
+      <SectionHeading eyebrow="Flow" title={t.technology.flowTitle} lead={t.technology.flowLead} as="h3" className="mb-16 md:mb-24" />
 
-      <ol ref={listRef} className="relative grid grid-cols-1 gap-8 lg:grid-cols-7 lg:gap-3">
+      <ol ref={listRef} className="relative grid grid-cols-1 gap-10 lg:grid-cols-7 lg:gap-4">
         <span ref={trackRef} aria-hidden className="flow-track" data-axis="y">
           <span className="flow-fill" />
           <span className="flow-head" />
@@ -124,37 +114,33 @@ export default function DevFlow() {
           <motion.li
             key={stage.key}
             data-stage
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 48 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.75, delay: 0.05 * i, ease: EASE_OUT }}
-            className="group relative flex items-start gap-4 lg:flex-col lg:items-center lg:gap-4 lg:text-center"
+            transition={{ duration: 1.1, delay: 0.06 * i, ease: EASE_OUT }}
+            className="group relative flex items-start gap-6 lg:flex-col lg:gap-7"
           >
+            {/* the disc fills with ink the moment the line arrives */}
             <span
               data-node
-              className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-popover transition-[border-color,box-shadow,transform] duration-500 group-hover:-translate-y-0.5 group-data-[reached]:border-shu-500 group-data-[reached]:shadow-[0_0_0_4px_rgba(37,99,235,0.12)] lg:h-14 lg:w-14"
+              className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface text-sumi transition-colors duration-500 group-data-[reached]:text-background lg:h-20 lg:w-20"
             >
-              {/* one ring of light the moment the line arrives */}
               <span
                 aria-hidden
-                className="absolute inset-0 rounded-full border border-sky-400 opacity-0 group-data-[reached]:animate-[flow-ping_1s_ease-out_1]"
+                className="absolute inset-0 scale-0 rounded-full bg-sumi transition-transform duration-700 ease-out-expo group-data-[reached]:scale-105"
               />
               <span
                 aria-hidden
-                className="icon-mask h-5 w-5 opacity-45 transition-opacity duration-500 group-data-[reached]:opacity-100 lg:h-6 lg:w-6"
+                className="icon-mask relative h-6 w-6 lg:h-7 lg:w-7"
                 style={{ "--icon": `url(${stage.icon})` } as CSSProperties}
               />
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-line bg-popover text-[9px] leading-none font-bold text-faint transition-colors duration-500 group-data-[reached]:border-transparent group-data-[reached]:bg-shu-600 group-data-[reached]:text-white">
-                {i + 1}
-              </span>
             </span>
 
-            <div className="pt-0.5 lg:pt-0">
-              <div className="font-en text-xs tracking-[0.2em] text-faint transition-colors duration-500 group-data-[reached]:text-accent">
-                {stage.step}
-              </div>
-              <div className="text-sm font-semibold text-sumi">{stage.title}</div>
-              <div className="mt-1 text-xs leading-relaxed text-faint">{t.technology.flow[stage.key]}</div>
+            <div>
+              <p className="font-en text-xl font-medium text-sumi lg:text-[1.35rem]">
+                {i + 1}. {stage.title}
+              </p>
+              <p className="mt-2 text-sm leading-[1.8] text-muted">{t.technology.flow[stage.key]}</p>
             </div>
           </motion.li>
         ))}

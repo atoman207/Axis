@@ -13,20 +13,20 @@ export default function HomeCompany() {
   const copy = t.home.company;
 
   return (
-    <section className="section-padding relative">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading eyebrow="Company" title={copy.title} className="mb-12" />
+    <section className="section-padding relative !pt-0">
+      <div className="wrap">
+        <SectionHeading eyebrow="Company" title={copy.title} className="mb-14 md:mb-20" />
 
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-          <Reveal>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
             <CompanyTable />
-            <SiteButton href="/about" className="mt-8">
+            <SiteButton href="/about" className="mt-10">
               {copy.link}
             </SiteButton>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.1}>
-            <MapEmbed className="h-[320px] lg:h-full lg:min-h-[360px]" />
+            <MapEmbed className="h-[340px] lg:h-full lg:min-h-[420px]" />
           </Reveal>
         </div>
       </div>

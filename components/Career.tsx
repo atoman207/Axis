@@ -1,146 +1,57 @@
 "use client";
 
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/PreferencesProvider";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 import SiteButton from "@/components/SiteButton";
+import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
+import { useMediaQuery } from "@/lib/use-media-query";
 
-type PositionId = "frontend" | "backend" | "ai" | "cloud" | "design";
-
-type Position = {
-  id: PositionId;
-  role: string;
-  bg: string;
-  border: string;
-  glow: string;
-};
-
-const positions: Position[] = [
-  {
-    id: "frontend",
-    role: "Frontend Engineer",
-    bg: "/skillcard/skillcard-4.png",
-    border: "border-shu-400/50",
-    glow: "rgba(86, 145, 251, 0.55)",
-  },
-  {
-    id: "backend",
-    role: "Backend Engineer",
-    bg: "/skillcard/skillcard-5.png",
-    border: "border-sky-400/50",
-    glow: "rgba(56, 189, 248, 0.55)",
-  },
-  {
-    id: "ai",
-    role: "AI Engineer",
-    bg: "/skillcard/skillcard-3.png",
-    border: "border-gold-400/50",
-    glow: "rgba(125, 211, 252, 0.55)",
-  },
-  {
-    id: "cloud",
-    role: "Cloud Engineer",
-    bg: "/skillcard/skillcard-2.png",
-    border: "border-ai-400/50",
-    glow: "rgba(142, 163, 204, 0.55)",
-  },
-  {
-    id: "design",
-    role: "UI/UX Designer",
-    bg: "/skillcard/skillcard-1.png",
-    border: "border-shu-300/50",
-    glow: "rgba(147, 197, 253, 0.55)",
-  },
-];
-
-/** Fan geometry for a 5-card hand (index 0..4). */
-const FAN = [
-  { rotate: -28, x: -168, y: 54, z: 1 },
-  { rotate: -14, x: -86,  y: 18, z: 2 },
-  { rotate: 0,   x: 0,    y: 0,  z: 3 },
-  { rotate: 14,  x: 86,   y: 18, z: 2 },
-  { rotate: 28,  x: 168,  y: 54, z: 1 },
+const positions = [
+  { role: "Frontend Engineer", image: "/skillcard/skillcard-4.png" },
+  { role: "Backend Engineer", image: "/skillcard/skillcard-5.png" },
+  { role: "AI Engineer", image: "/skillcard/skillcard-3.png" },
+  { role: "Cloud Engineer", image: "/skillcard/skillcard-2.png" },
+  { role: "UI/UX Designer", image: "/skillcard/skillcard-1.png" },
 ] as const;
 
-const MOBILE_FAN = [
-  { rotate: -18, x: -72, y: 36, z: 1 },
-  { rotate: -9,  x: -36, y: 14, z: 2 },
-  { rotate: 0,   x: 0,   y: 0,  z: 3 },
-  { rotate: 9,   x: 36,  y: 14, z: 2 },
-  { rotate: 18,  x: 72,  y: 36, z: 1 },
-] as const;
+/** Degrees between neighbouring ribs of the fan. */
+const SPREAD = { wide: 15, narrow: 9.5 };
 
-function CareerCardFace({
-  pos,
-  expanded = false,
-}: {
-  pos: Position;
-  expanded?: boolean;
-}) {
-  return (
-    <div className="absolute inset-0">
-      <Image
-        src={pos.bg}
-        alt={pos.role}
-        fill
-        className="object-cover object-top"
-        sizes={expanded ? "(min-width: 768px) 420px, 90vw" : "(min-width: 768px) 240px, 170px"}
-        priority={expanded}
-      />
-    </div>
-  );
-}
-
-/** A quiet pool of the card's colour behind the drawn card — still, no rays or pulses. */
-function SoftLight({ color }: { color: string }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
-      <motion.div
-        className="absolute h-[70vmin] w-[70vmin] rounded-full"
-        style={{
-          background: `radial-gradient(circle, ${color} 0%, transparent 62%)`,
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.35 }}
-        transition={{ duration: 0.6 }}
-      />
-    </div>
-  );
-}
-
+/**
+ * Open positions as an 扇子 (folding fan): the cards arrive as one closed stack and open
+ * around a shared pivot below them. Picking a card draws it out of the fan.
+ */
 export default function Career() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const fanRef = useRef<HTMLDivElement>(null);
+  const open = useInView(fanRef, { once: true, margin: "0px 0px -30% 0px" });
+  const wide = useMediaQuery("(min-width: 768px)");
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  // Mobile-first default avoids desktop fan offsets overflowing small screens before hydration.
-  const [isMobile, setIsMobile] = useState(true);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const closeRef = useRef<HTMLDivElement>(null);
   const { t } = useI18n();
 
-  const selected = positions.find((p) => p.role === selectedRole) ?? null;
-  const fan = isMobile ? MOBILE_FAN : FAN;
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const selected = positions.find((position) => position.role === selectedRole) ?? null;
+  const spread = wide ? SPREAD.wide : SPREAD.narrow;
+  const middle = (positions.length - 1) / 2;
 
   useEffect(() => {
     if (!selectedRole) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedRole(null);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedRole(null);
     };
     window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
+    const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.querySelector("button")?.focus({ preventScroll: true });
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      document.body.style.overflow = previous;
+      openerRef.current?.focus({ preventScroll: true });
     };
   }, [selectedRole]);
 
@@ -148,148 +59,88 @@ export default function Career() {
 
   return (
     <section id="career" className="section-padding relative scroll-mt-20 overflow-hidden">
-      <div ref={ref} className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-10 text-center md:mb-14">
-          <SectionEyebrow align="center">Career</SectionEyebrow>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-4 text-3xl font-bold md:text-5xl"
-          >
-            Join Us.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="text-sm text-muted md:text-base"
-          >
-            {t.career.lead}
-            <span className="mt-1 block text-xs text-faint md:text-sm">
-              {t.career.hint}
-            </span>
-          </motion.p>
-        </div>
+      <div className="wrap">
+        <SectionHeading
+          size="statement"
+          eyebrow="Join us"
+          title={t.career.lead}
+          lead={t.career.hint}
+          action={
+            <SiteButton href="/contact" tone="primary">
+              {t.career.apply}
+            </SiteButton>
+          }
+        />
+      </div>
 
-        {/* Fan / hand of cards */}
-        <div className="relative mx-auto mb-10 flex h-[360px] w-full max-w-4xl items-end justify-center overflow-x-clip sm:h-[400px] md:mb-14 md:h-[460px]">
-          {positions.map((pos, i) => {
-            const slot = fan[i];
-            const isSelected = selectedRole === pos.role;
-            if (isSelected) return null;
-
-            const isNeighborHover =
-              hoveredIndex !== null && Math.abs(hoveredIndex - i) === 1 && !selectedRole;
-            const lift = hoveredIndex === i && !selectedRole;
-
+      <Reveal y={90} className="mt-16 md:mt-24">
+        <div ref={fanRef} className="relative mx-auto h-[21rem] w-full max-w-5xl sm:h-[25rem] md:h-[34rem]">
+          {positions.map((position, i) => {
+            const lifted = hovered === i || selectedRole === position.role;
             return (
               <motion.button
-                key={pos.role}
+                key={position.role}
                 type="button"
-                layoutId={`career-card-${pos.role}`}
-                initial={{ opacity: 0, y: 80, rotate: slot.rotate * 1.4 }}
-                animate={
-                  inView
-                    ? {
-                        opacity: 1,
-                        x: slot.x,
-                        y: slot.y + (lift ? -28 : 0),
-                        rotate: slot.rotate + (lift ? (slot.rotate > 0 ? 2 : slot.rotate < 0 ? -2 : 0) : 0),
-                        scale: lift ? 1.06 : isNeighborHover ? 0.97 : 1,
-                        zIndex: lift ? 20 : slot.z,
-                      }
-                    : {}
-                }
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 24,
-                  delay: 0.12 + i * 0.05,
+                aria-label={t.career.viewDetails(position.role)}
+                onHoverStart={() => setHovered(i)}
+                onHoverEnd={() => setHovered(null)}
+                onClick={(event) => {
+                  openerRef.current = event.currentTarget;
+                  setSelectedRole(position.role);
                 }}
-                onHoverStart={() => setHoveredIndex(i)}
-                onHoverEnd={() => setHoveredIndex(null)}
-                onClick={() => setSelectedRole(pos.role)}
-                aria-label={t.career.viewDetails(pos.role)}
-                className={`absolute bottom-8 origin-bottom overflow-hidden rounded-2xl border ${pos.border} bg-ai-950 text-left shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-shu-400 ${
-                  isMobile ? "h-[250px] w-[160px]" : "h-[300px] w-[220px] md:h-[320px] md:w-[240px]"
-                }`}
-                style={{
-                  boxShadow: lift
-                    ? `0 24px 48px rgba(0,0,0,0.28), 0 0 0 1px ${pos.glow}`
-                    : "0 16px 36px rgba(0,0,0,0.22)",
+                className="absolute top-10 left-1/2 -ml-[4.75rem] h-[15.8rem] w-[9.5rem] cursor-pointer overflow-hidden rounded-card bg-ai-950 md:top-16 md:-ml-[8.25rem] md:h-[27.5rem] md:w-[16.5rem]"
+                // the pivot every rib turns on
+                style={{ transformOrigin: "50% 145%" }}
+                initial={{ rotate: 0 }}
+                animate={{ rotate: open ? (i - middle) * spread : 0, y: lifted ? -30 : 0 }}
+                transition={{
+                  rotate: { duration: 1.6, ease: EASE_OUT, delay: 0.15 },
+                  y: { duration: 0.6, ease: EASE_OUT },
                 }}
               >
-                <CareerCardFace pos={pos} />
+                <Image src={position.image} alt="" fill sizes="(min-width: 768px) 264px, 152px" className="object-cover" />
               </motion.button>
             );
           })}
         </div>
+      </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.6 }}
-          className="text-center"
-        >
-          <SiteButton href="/contact" className="px-8 py-4">
-            {t.career.apply}
-          </SiteButton>
-        </motion.div>
-      </div>
-
-      {/* Drawn card modal */}
+      {/* the drawn card */}
       <AnimatePresence>
         {selected && (
-          <motion.div
-            key="career-modal"
-            className="fixed inset-0 z-[220] flex items-center justify-center p-4 md:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
+          <div key="career-card" data-lenis-prevent className="fixed inset-0 z-[200] flex items-center justify-center p-4">
             <motion.button
               type="button"
+              tabIndex={-1}
               aria-label={t.career.closeBackdrop}
-              className="absolute inset-0 bg-ai-950/80 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#111215]/70"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
               onClick={closeModal}
             />
 
-            <SoftLight color={selected.glow} />
-
             <motion.div
-              className="relative z-10 flex w-full max-w-[420px] flex-col items-center gap-5"
-              initial={{ opacity: 0, y: 40, scale: 0.86, rotate: -6 }}
-              animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, y: 28, scale: 0.9, rotate: 4 }}
-              transition={{ type: "spring", stiffness: 220, damping: 22 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.role}
+              className="relative flex flex-col items-center gap-5"
+              style={{ transformPerspective: 1400 }}
+              initial={{ rotateY: -95, y: 80 }}
+              animate={{ rotateY: 0, y: 0, transition: { duration: 1, ease: EASE_OUT } }}
+              exit={{ y: "110vh", transition: { duration: 0.6, ease: EASE_IN_OUT } }}
             >
-              <motion.div
-                layoutId={`career-card-${selected.role}`}
-                className={`relative h-[460px] w-full overflow-hidden rounded-3xl border ${selected.border} bg-ai-950 shadow-2xl md:h-[500px]`}
-                style={{
-                  boxShadow: `0 30px 80px rgba(0,0,0,0.45), 0 0 0 1px ${selected.glow}`,
-                }}
-              >
-                <CareerCardFace pos={selected} expanded />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-                transition={{ delay: 0.12 }}
-              >
-                <SiteButton type="button" onClick={closeModal} tone="onDark" className="px-8" hideArrow>
+              <div className="relative aspect-[971/1619] h-[min(74svh,42rem)] overflow-hidden rounded-panel bg-ai-950">
+                <Image src={selected.image} alt={selected.role} fill sizes="420px" className="object-cover" priority />
+              </div>
+              <div ref={closeRef}>
+                <SiteButton onClick={closeModal} tone="onDark" hideArrow>
                   Close
                 </SiteButton>
-              </motion.div>
+              </div>
             </motion.div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </section>

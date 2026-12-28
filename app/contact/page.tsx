@@ -12,7 +12,7 @@ export default function ContactPage() {
       <div className="page-content">
         <Contact />
       </div>
-      <Access band />
+      <Access />
     </>
   );
 }

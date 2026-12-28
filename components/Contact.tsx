@@ -1,13 +1,15 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useI18n } from "@/components/PreferencesProvider";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 import SiteButton from "@/components/SiteButton";
 import { COMPANY } from "@/lib/company";
+import { EASE_OUT } from "@/lib/motion";
 
 type FormData = {
   company: string;
@@ -19,9 +21,26 @@ type FormData = {
   formStartedAt: number;
 };
 
+const FIELD =
+  "w-full rounded-card border-2 border-transparent bg-field px-5 py-4 text-base text-sumi transition-colors duration-300 placeholder:text-faint hover:border-line focus:border-shu-600 focus:bg-surface focus:outline-none space:focus:border-shu-400";
+
+/** Label with the 必須 / 任意 tag Japanese forms use. */
+function FieldLabel({ id, label, required, tags }: { id: string; label: string; required: boolean; tags: { required: string; optional: string } }) {
+  return (
+    <label htmlFor={id} className="mb-2.5 flex items-center gap-2.5 text-[0.9375rem] font-bold text-sumi">
+      {label}
+      <span
+        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+          required ? "bg-shu-600 text-white" : "bg-sunken text-muted"
+        }`}
+      >
+        {required ? tags.required : tags.optional}
+      </span>
+    </label>
+  );
+}
+
 export default function Contact() {
-  const ref    = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   // set when mail isn't configured on the server, so the error can point to Lancers instead
@@ -75,66 +94,73 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-padding relative scroll-mt-20">
-      <div ref={ref} className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:gap-12">
+      <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-10">
         {/* Where to reach us */}
-        <motion.aside
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-2"
-        >
-          <SectionEyebrow>Contact</SectionEyebrow>
-          <h2 className="text-2xl font-bold leading-snug sm:text-3xl">{c.info.title}</h2>
-          <p className="mt-4 text-sm leading-loose text-muted">{c.lead}</p>
+        <aside className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading size="statement" eyebrow="Contact" title={c.info.title} />
+            <Reveal delay={0.15}>
+              <p className="mt-6 max-w-md text-[0.9375rem] leading-[1.95] text-ink-soft">{c.lead}</p>
 
-          <dl className="mt-8 space-y-6 border-t border-line pt-8 text-sm">
-            <div>
-              <dt className="mb-1.5 font-semibold text-sumi">{c.info.addressLabel}</dt>
-              <dd className="leading-relaxed text-ink-soft">
-                {COMPANY.name}
-                <br />
-                {t.access.address}
-              </dd>
-            </div>
-            <div>
-              <dt className="mb-1.5 font-semibold text-sumi">{c.info.lancersLabel}</dt>
-              <dd className="leading-relaxed text-ink-soft">
-                {c.info.lancersBody}
-                <br />
-                <a
-                  href={COMPANY.lancersUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
-                >
-                  {c.info.lancersLink}
-                  <span aria-hidden>↗</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
+              <dl className="mt-10 max-w-md space-y-7 text-[0.9375rem]">
+                <div>
+                  <dt className="mb-2 font-bold text-sumi">{c.info.addressLabel}</dt>
+                  <dd className="leading-[1.9] text-ink-soft">
+                    {COMPANY.name}
+                    <br />
+                    {t.access.address}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="mb-2 font-bold text-sumi">{c.info.lancersLabel}</dt>
+                  <dd className="leading-[1.9] text-ink-soft">
+                    {c.info.lancersBody}
+                    <br />
+                    <a
+                      href={COMPANY.lancersUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1 font-bold text-accent underline underline-offset-4 hover:text-accent-strong"
+                    >
+                      {c.info.lancersLink}
+                      <span aria-hidden>↗</span>
+                    </a>
+                  </dd>
+                </div>
+              </dl>
 
-          <p className="mt-8 rounded-2xl border border-line bg-sunken px-5 py-4 text-sm leading-loose text-ink-soft">
-            {c.info.note}
-          </p>
-        </motion.aside>
+              <p className="mt-9 max-w-md text-sm leading-[1.95] text-muted">{c.info.note}</p>
+            </Reveal>
+          </div>
+        </aside>
 
         {/* Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="rounded-3xl border border-line bg-surface p-5 shadow-lg sm:p-6 md:p-10 lg:col-span-3"
-        >
+        <Reveal delay={0.1} y={80} className="rounded-panel bg-surface p-6 sm:p-8 md:p-12 lg:col-span-7">
           {submitted ? (
-            <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} className="py-10 text-center sm:py-12">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-shu-200 bg-shu-50 text-2xl text-accent sm:h-16 sm:w-16 sm:text-3xl">✓</div>
-              <h3 className="mb-2 text-lg font-bold text-sumi sm:text-xl">{c.sentTitle}</h3>
-              <p className="text-muted text-sm">{c.sentBody[0]}<br />{c.sentBody[1]}</p>
-              <button onClick={() => { setSubmitted(false); setSubmitError(""); }} className="mt-6 text-accent text-sm hover:text-accent-strong transition-colors">{c.sendAnother}</button>
-            </motion.div>
+            <div className="py-12 text-center">
+              {/* a vermilion seal stamps the finished form */}
+              <motion.div
+                initial={{ scale: 2.4, opacity: 0, rotate: -14 }}
+                animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                transition={{ duration: 0.55, ease: EASE_OUT }}
+                className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full bg-vermilion text-white"
+              >
+                <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              </motion.div>
+              <h3 className="mb-3 text-2xl font-bold text-sumi">{c.sentTitle}</h3>
+              <p className="text-[0.9375rem] leading-[1.9] text-ink-soft">{c.sentBody[0]}<br />{c.sentBody[1]}</p>
+              <button
+                type="button"
+                onClick={() => { setSubmitted(false); setSubmitError(""); }}
+                className="mt-8 cursor-pointer text-[0.9375rem] font-bold text-accent underline underline-offset-4 transition-colors hover:text-accent-strong"
+              >
+                {c.sendAnother}
+              </button>
+            </div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-7">
               <input
                 {...register("website")}
                 type="text"
@@ -151,9 +177,7 @@ export default function Contact() {
                 { id: "phone",   ...c.fields.phone,   required: false, type: "text"  },
               ].map((field) => (
                 <div key={field.id}>
-                  <label htmlFor={`contact-${field.id}`} className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft">
-                    {field.label}{field.required && <span className="text-accent ml-1">*</span>}
-                  </label>
+                  <FieldLabel id={`contact-${field.id}`} label={field.label} required={field.required} tags={c.fieldTags} />
                   <input
                     {...register(field.id as keyof FormData, {
                       required: field.required ? c.required(field.label) : false,
@@ -162,18 +186,16 @@ export default function Contact() {
                     id={`contact-${field.id}`}
                     type={field.type}
                     placeholder={field.placeholder}
-                    className="w-full rounded-xl border border-line-strong bg-field px-3.5 py-2.5 text-sm text-sumi placeholder:text-faint transition-all focus:border-shu-500 focus:outline-none focus:ring-2 focus:ring-shu-200 sm:px-4 sm:py-3"
+                    className={FIELD}
                   />
                   {errors[field.id as keyof FormData] && (
-                    <p className="mt-1 text-xs text-rose-500">{errors[field.id as keyof FormData]?.message}</p>
+                    <p className="mt-2 text-sm text-red-700 space:text-red-300">{errors[field.id as keyof FormData]?.message}</p>
                   )}
                 </div>
               ))}
 
               <div>
-                <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft">
-                  {c.fields.message.label} <span className="text-accent">*</span>
-                </label>
+                <FieldLabel id="contact-message" label={c.fields.message.label} required tags={c.fieldTags} />
                 <textarea
                   {...register("message", {
                     required: c.required(c.fields.message.label),
@@ -183,22 +205,22 @@ export default function Contact() {
                     },
                   })}
                   id="contact-message"
-                  rows={5}
+                  rows={6}
                   placeholder={c.fields.message.placeholder}
-                  className="w-full resize-none rounded-xl border border-line-strong bg-field px-3.5 py-2.5 text-sm text-sumi placeholder:text-faint transition-all focus:border-shu-500 focus:outline-none focus:ring-2 focus:ring-shu-200 sm:px-4 sm:py-3"
+                  className={`${FIELD} resize-none leading-[1.8]`}
                 />
-                {errors.message && <p className="mt-1 text-xs text-rose-500">{errors.message.message}</p>}
+                {errors.message && <p className="mt-2 text-sm text-red-700 space:text-red-300">{errors.message.message}</p>}
               </div>
 
               {submitError && (
-                <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                <div role="alert" className="rounded-card bg-red-50 px-5 py-4 text-sm leading-relaxed text-red-800 space:bg-red-400/15 space:text-red-200">
                   <p>{submitError}</p>
                   {mailUnavailable && (
                     <a
                       href={COMPANY.lancersUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 font-semibold underline underline-offset-4"
+                      className="mt-1 inline-flex items-center gap-1 font-bold underline underline-offset-4"
                     >
                       {c.info.lancersLink}
                       <span aria-hidden>↗</span>
@@ -207,18 +229,10 @@ export default function Contact() {
                 </div>
               )}
 
-              <SiteButton
-                type="submit"
-                disabled={isSubmitting}
-                hideArrow={isSubmitting}
-                className="contact-submit-btn w-full py-3.5 sm:py-4"
-              >
+              <SiteButton type="submit" tone="primary" disabled={isSubmitting} hideArrow={isSubmitting} className="w-full [--btn-h:4.25rem]">
                 {isSubmitting ? (
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden>
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                    </svg>
+                  <span className="inline-flex items-center justify-center gap-2.5">
+                    <span aria-hidden className="sun animate-ping" />
                     {c.sending}
                   </span>
                 ) : (
@@ -226,7 +240,7 @@ export default function Contact() {
                 )}
               </SiteButton>
 
-              <p className="text-center text-xs text-muted">
+              <p className="text-[0.8125rem] leading-relaxed text-muted">
                 {c.privacyLead}
                 <Link href="/privacy" className="text-accent underline underline-offset-2 hover:text-accent-strong">
                   {c.privacyLink}
@@ -235,7 +249,7 @@ export default function Contact() {
               </p>
             </form>
           )}
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

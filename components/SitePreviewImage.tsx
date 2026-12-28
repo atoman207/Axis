@@ -62,8 +62,9 @@ export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props
   const [candidates, setCandidates] = useState<string[]>(() => (imageUrl ? [imageUrl] : []));
   const [candidateIndex, setCandidateIndex] = useState(0);
   const [hasError, setHasError] = useState(false);
-  const [isLoading, setIsLoading] = useState(!imageUrl);
+  const [isLoading, setIsLoading] = useState(true);
   const retryCountRef = useRef(0);
+  const imageRef = useRef<HTMLImageElement>(null);
   const siteName = getSiteName(url);
   const imageSrc = candidates[candidateIndex] ?? "";
 
@@ -73,7 +74,7 @@ export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props
     setCandidates(imageUrl ? [imageUrl] : []);
     setCandidateIndex(0);
     setHasError(false);
-    setIsLoading(!imageUrl);
+    setIsLoading(true);
   }
 
   useEffect(() => {
@@ -120,6 +121,14 @@ export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props
       observer.disconnect();
     };
   }, [url, imageUrl]);
+
+  // An image served from cache can finish before React attaches onLoad: show it straight away.
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!imageUrl || !image?.complete || image.naturalWidth === 0) return;
+    const frame = requestAnimationFrame(() => setIsLoading(false));
+    return () => cancelAnimationFrame(frame);
+  }, [imageUrl]);
 
   const tryNextCandidate = () => {
     const nextIndex = candidateIndex + 1;
@@ -170,68 +179,47 @@ export default function SitePreviewImage({ url, categoryLabel, imageUrl }: Props
   };
 
   return (
-    <div ref={containerRef} className="relative overflow-hidden border-b border-line-soft bg-sunken">
-      {/* browser frame: the dots pick up the brand colours on hover */}
-      <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-line-soft bg-surface px-3">
-        <span className="h-2 w-2 rounded-full bg-line-strong transition-colors duration-300 group-hover:bg-shu-400" />
-        <span className="h-2 w-2 rounded-full bg-line-strong transition-colors delay-75 duration-300 group-hover:bg-sky-400" />
-        <span className="h-2 w-2 rounded-full bg-line-strong transition-colors delay-150 duration-300 group-hover:bg-shu-400" />
-        <span className="ml-2 min-w-0 truncate rounded-full bg-sunken px-2.5 py-0.5 text-[10px] tracking-wide text-faint">
-          {siteName}
-        </span>
-      </div>
-
-      <div className="relative h-52 overflow-hidden">
-        {!hasError && imageSrc ? (
-          <>
-            {/* hover scrolls the page preview top → bottom, like a quick look through the site */}
-            <img
-              key={`${url}-${candidateIndex}-${imageSrc}`}
-              src={imageSrc}
-              alt={`${siteName} site preview`}
-              loading="lazy"
-              crossOrigin={imageSrc.startsWith("/api/site?") ? "anonymous" : undefined}
-              onLoad={handleLoad}
-              onError={handleError}
-              className={`h-full w-full object-cover object-top [transition:object-position_3.6s_cubic-bezier(0.65,0,0.35,1),scale_0.8s_cubic-bezier(0.22,1,0.36,1),opacity_0.7s_ease] group-hover:scale-[1.04] group-hover:object-bottom ${
-                isLoading ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            {isLoading && (
-              <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-line via-sunken to-line" />
-            )}
-          </>
-        ) : (
-          <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-sunken to-line px-4 text-center">
-            {isLoading && !hasError ? (
-              <div className="h-full w-full animate-pulse bg-gradient-to-br from-line via-sunken to-line" />
-            ) : (
-              <>
-                <span className="text-2xl font-bold text-muted">
-                  {siteName.slice(0, 2).toUpperCase()}
-                </span>
-                <span className="mt-2 text-xs text-muted">Preview unavailable</span>
-              </>
-            )}
-          </div>
-        )}
-
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-900/20 via-transparent to-transparent pointer-events-none" />
-
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 bg-gradient-to-t from-[#0b1220]/80 via-[#0b1220]/35 to-transparent px-4 pt-12 pb-3 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100"
-        >
-          <span className="truncate text-xs font-medium tracking-wide text-white/90">{siteName}</span>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm text-ai-950 shadow-[0_6px_20px_-8px_rgba(11,18,32,0.6)]">
-            ↗
-          </span>
+    <div ref={containerRef} className="relative aspect-[4/3] overflow-hidden rounded-card bg-sunken">
+      {!hasError && imageSrc ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={imageRef}
+            key={`${url}-${candidateIndex}-${imageSrc}`}
+            src={imageSrc}
+            alt={`${siteName} site preview`}
+            loading="lazy"
+            crossOrigin={imageSrc.startsWith("/api/site?") ? "anonymous" : undefined}
+            onLoad={handleLoad}
+            onError={handleError}
+            className={`h-full w-full object-cover object-top transition-[scale,opacity] duration-[1.2s] ease-out-expo group-hover:scale-110 ${
+              isLoading ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          {isLoading && <div className="absolute inset-0 animate-pulse bg-line" />}
+        </>
+      ) : isLoading && !hasError ? (
+        <div className="h-full w-full animate-pulse bg-line" />
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center px-4 text-center text-muted">
+          <span className="font-en text-4xl font-medium">{siteName.slice(0, 2).toUpperCase()}</span>
+          <span className="mt-2 text-xs">Preview unavailable</span>
         </div>
+      )}
 
-        <div className="absolute top-3 left-3 rounded-full border border-gold-300 bg-gold-300 px-2.5 py-1 text-[10px] font-semibold text-ai-950 shadow-sm">
-          {categoryLabel}
-        </div>
-      </div>
+      <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#121317]">
+        {categoryLabel}
+      </span>
+
+      {/* the arrow drops in from the corner on hover */}
+      <span
+        aria-hidden
+        className="absolute right-3 bottom-3 flex h-11 w-11 translate-y-16 items-center justify-center rounded-full bg-shu-600 text-white transition-transform duration-700 ease-out-expo group-hover:translate-y-0 group-focus-visible:translate-y-0"
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 17 17 7M9 7h8v8" />
+        </svg>
+      </span>
     </div>
   );
 }

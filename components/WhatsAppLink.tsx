@@ -23,7 +23,7 @@ export default function WhatsAppLink({ className = "", numberClassName = "" }: P
       rel="noopener noreferrer"
       title="Chat on WhatsApp"
       aria-label={`WhatsApp ${WHATSAPP.number}`}
-      className={`inline-flex items-center gap-2 whitespace-nowrap font-medium text-ink-soft transition-colors duration-200 hover:text-accent-strong ${className}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap font-medium text-sumi transition-colors duration-300 hover:text-accent ${className}`}
     >
       <WhatsAppMark className="h-5 w-5" />
       <span className={numberClassName}>{WHATSAPP.number}</span>

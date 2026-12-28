@@ -1,13 +1,14 @@
 /** One motion language for the whole site: the same curves and timings everywhere. */
 
-/** Long, soft settle — the default for reveals and entrances. */
-export const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+/** Arrives fast, then settles for a long time — the default for reveals and entrances. */
+export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-/** Symmetric ease for movements that start and stop on screen. */
-export const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
+/** Slow–fast–slow, for curtains and frames that open and close. */
+export const EASE_IN_OUT: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
-/** CSS form of EASE_OUT, for the Web Animations API and inline styles. */
-export const EASE_OUT_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
+/** CSS forms, for the Web Animations API and inline styles. */
+export const EASE_OUT_CSS = "cubic-bezier(0.16, 1, 0.3, 1)";
+export const EASE_IN_OUT_CSS = "cubic-bezier(0.76, 0, 0.24, 1)";
 
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 

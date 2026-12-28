@@ -12,17 +12,17 @@ type Props = {
   y?: number;
 };
 
-/** Fades its children up the first time they scroll into view. */
-export default function Reveal({ children, delay = 0, className, y = 28 }: Props) {
+/** Brings its children up into place the first time they scroll into view. */
+export default function Reveal({ children, delay = 0, className, y = 44 }: Props) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.85, delay, ease: EASE_OUT }}
+      transition={{ duration: 1.2, delay, ease: EASE_OUT, opacity: { duration: 0.6, delay } }}
       className={className}
     >
       {children}

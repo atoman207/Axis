@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useI18n, useTheme } from "@/components/PreferencesProvider";
+import { EASE_OUT } from "@/lib/motion";
 import { LANGS, type Lang } from "@/lib/preferences/config";
 
 const LANG_LABELS: Record<Lang, { short: string; full: string }> = {
@@ -47,11 +48,11 @@ export default function PreferenceControls({ className = "" }: { className?: str
   const nextTheme = theme === "space" ? "light" : "space";
 
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`flex items-center gap-1.5 ${className}`}>
       <div
         role="group"
         aria-label={t.controls.language}
-        className="flex h-9 items-center rounded-full border border-line bg-surface p-0.5 text-xs font-semibold tracking-wider"
+        className="flex h-10 items-center rounded-full bg-sunken p-1 text-xs font-bold"
       >
         {LANGS.map((code) => {
           const active = lang === code;
@@ -65,13 +66,13 @@ export default function PreferenceControls({ className = "" }: { className?: str
               aria-pressed={active}
               onClick={() => setLang(code)}
               className={`relative h-full rounded-full px-2.5 transition-colors sm:px-3 ${
-                active ? "text-white" : "text-muted hover:text-sumi"
+                active ? "text-background" : "text-muted hover:text-sumi"
               }`}
             >
               {active && (
                 <motion.span
                   layoutId={pillId}
-                  className="absolute inset-0 rounded-full bg-shu-600"
+                  className="absolute inset-0 rounded-full bg-sumi"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
@@ -85,19 +86,16 @@ export default function PreferenceControls({ className = "" }: { className?: str
         type="button"
         title={theme === "space" ? t.controls.toLight : t.controls.toSpace}
         aria-label={theme === "space" ? t.controls.toLight : t.controls.toSpace}
-        onClick={(event) => {
-          const box = event.currentTarget.getBoundingClientRect();
-          setTheme(nextTheme, { x: box.left + box.width / 2, y: box.top + box.height / 2 });
-        }}
-        className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-line bg-surface text-sumi transition-colors hover:border-accent hover:text-accent"
+        onClick={() => setTheme(nextTheme)}
+        className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-sunken text-sumi transition-colors duration-500 hover:bg-sumi hover:text-background"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={theme}
-            initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
-            transition={{ duration: 0.2 }}
+            initial={{ y: "140%" }}
+            animate={{ y: "0%" }}
+            exit={{ y: "-140%" }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
           >
             {theme === "space" ? <MoonIcon /> : <SunIcon />}
           </motion.span>

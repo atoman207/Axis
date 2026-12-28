@@ -60,6 +60,8 @@ const en: Dictionary = {
     menu: "Menu",
     contact: "Contact",
     home: `${COMPANY.brand} home`,
+    luckyCoin: "Lucky Coin game",
+    luckyCoinLabel: "Lucky Coin game (opens in a new tab)",
   },
 
   controls: {
@@ -654,6 +656,7 @@ const en: Dictionary = {
       phone: { label: "Phone number", placeholder: "03-0000-0000" },
       message: { label: "Message", placeholder: "Tell us about your project and what you need." },
     },
+    fieldTags: { required: "Required", optional: "Optional" },
     required: (label: string) => `${label} is required`,
     invalidEmail: "Please enter a valid email address",
     messageTooShort: "Please enter at least 10 characters",

@@ -1,42 +1,39 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-// Calm, slow colour change on hover and a small press — no lift, no glow.
-const interaction =
-  "transition-[color,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ";
-
-// Hairline outline on paper; on hover it fills with ink.
-const baseClass =
-  "group inline-flex items-center justify-center gap-4 rounded-full border border-sumi/30 bg-surface px-7 py-3.5 text-sm font-medium tracking-[0.1em] text-sumi " +
-  interaction +
-  "hover:border-sumi hover:bg-sumi hover:text-background " +
-  "disabled:cursor-wait disabled:opacity-70";
-
-// White face over photos and dark bands. The label stays dark even in the space theme
-// (where --sumi becomes near-white); on hover the face clears to an outline.
-const onDarkClass =
-  "group inline-flex items-center justify-center gap-4 rounded-full border border-white bg-white px-7 py-3.5 text-sm font-medium tracking-[0.1em] text-[#0b1730] " +
-  interaction +
-  "hover:bg-white/0 hover:text-white " +
-  "disabled:cursor-wait disabled:opacity-70";
-
-/** A fine line arrow that stretches on hover. */
-function Arrow() {
+function ArrowIcon() {
   return (
-    <span
-      aria-hidden
-      className="relative inline-block h-px w-5 shrink-0 bg-current transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-8"
-    >
-      <span className="absolute top-1/2 right-px h-[7px] w-[7px] -translate-y-1/2 rotate-45 border-t border-r border-current" />
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 12h15M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+/** Two arrows in single file: on hover the first leaves to the right as the second arrives. */
+function ArrowSwap() {
+  return (
+    <>
+      <span className="arrow-swap"><ArrowIcon /></span>
+      <span className="arrow-swap"><ArrowIcon /></span>
+    </>
+  );
+}
+
+/** Round arrow for cards and rows; reacts to the hover of the nearest `group`. */
+export function DiscArrow({ className = "" }: { className?: string }) {
+  return (
+    <span aria-hidden className={`disc-arrow ${className}`}>
+      <ArrowSwap />
     </span>
   );
 }
 
 type CommonProps = {
   children: ReactNode;
+  /** Layout only (width, margins); the look comes from `tone` and `size`. */
   className?: string;
-  tone?: "default" | "onDark";
+  tone?: "default" | "primary" | "onDark";
+  size?: "md" | "sm";
   hideArrow?: boolean;
 };
 
@@ -49,54 +46,47 @@ type LinkProps = CommonProps & {
 type NativeButtonProps = CommonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
 
-function shellClass(tone: CommonProps["tone"], className: string) {
-  return `${tone === "onDark" ? onDarkClass : baseClass} ${className}`.trim();
-}
-
 function Label({ children, hideArrow }: { children: ReactNode; hideArrow?: boolean }) {
   return (
     <>
       <span>{children}</span>
-      {!hideArrow && <Arrow />}
+      {!hideArrow && (
+        <span aria-hidden className="btn-arrow">
+          <ArrowSwap />
+        </span>
+      )}
     </>
   );
 }
 
-/** Pill CTA used across the site — hairline outline that fills with ink on hover, with a line arrow. */
+/** Pill button used across the site: on hover the arrow's disc floods the whole pill. */
 export default function SiteButton(props: LinkProps | NativeButtonProps) {
-  const tone = props.tone ?? "default";
-  const className = props.className ?? "";
-  const hideArrow = props.hideArrow;
-  const cls = shellClass(tone, className);
+  const { children, className = "", tone = "default", size = "md", hideArrow = false, ...rest } = props;
+  const look = {
+    className: `btn ${className}`.trim(),
+    "data-tone": tone,
+    "data-size": size,
+    "data-plain": hideArrow ? "" : undefined,
+  };
+  const label = <Label hideArrow={hideArrow}>{children}</Label>;
 
-  if ("href" in props && typeof props.href === "string") {
-    const { href, external, children, onClick } = props;
-    if (external) {
-      return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onClick}>
-          <Label hideArrow={hideArrow}>{children}</Label>
-        </a>
-      );
-    }
-    return (
-      <Link href={href} className={cls} onClick={onClick}>
-        <Label hideArrow={hideArrow}>{children}</Label>
+  if ("href" in rest && typeof rest.href === "string") {
+    const { href, external, onClick } = rest;
+    return external ? (
+      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick} {...look}>
+        {label}
+      </a>
+    ) : (
+      <Link href={href} onClick={onClick} {...look}>
+        {label}
       </Link>
     );
   }
 
-  const buttonProps = props as NativeButtonProps;
-  const { children, type = "button" } = buttonProps;
-  const domProps = { ...buttonProps } as NativeButtonProps & Record<string, unknown>;
-  delete domProps.children;
-  delete domProps.type;
-  delete domProps.tone;
-  delete domProps.hideArrow;
-  delete domProps.className;
-
+  const { type = "button", ...button } = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button type={type} {...domProps} className={cls}>
-      <Label hideArrow={hideArrow}>{children}</Label>
+    <button type={type} {...button} {...look}>
+      {label}
     </button>
   );
 }

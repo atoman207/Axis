@@ -1,95 +1,60 @@
 "use client";
 
-import Link from "next/link";
-import MaskLines from "@/components/motion/MaskLines";
-import WaveEdge from "@/components/motion/WaveEdge";
+import CharReveal from "@/components/motion/CharReveal";
+import Suminagashi from "@/components/motion/Suminagashi";
 import { useI18n } from "@/components/PreferencesProvider";
 import Reveal from "@/components/Reveal";
 import SectionEyebrow from "@/components/SectionEyebrow";
+import SiteButton from "@/components/SiteButton";
 import { COMPANY } from "@/lib/company";
 
-/** Closing call-to-action band shown at the foot of each page. */
+/** Closing call-to-action at the foot of each page, over moving ink. */
 export default function ContactCta() {
   const { t } = useI18n();
   const cta = t.home.cta;
 
   return (
-    <section className="relative isolate overflow-hidden py-16 sm:py-20 md:py-28">
-      {/* Full-bleed background — same on every page that mounts ContactCta */}
+    <section className="px-3 pb-3 md:px-5 md:pb-5">
       <div
-        aria-hidden
-        className="absolute inset-0 -z-20 bg-ai-950 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url(/sites/bg/contact_bg.png)" }}
-      />
-      {/* Readability scrim over the photo */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[#0b1220]/75"
-      />
-      {/* the page pours over the band's upper edge in layered swells */}
-      <WaveEdge edge="top" className="h-8 md:h-12" />
+        data-theme="space"
+        className="relative isolate flex min-h-[36rem] flex-col justify-between gap-16 overflow-hidden rounded-panel bg-[#111215] px-6 py-10 text-white md:min-h-[44rem] md:px-14 md:py-14"
+      >
+        <Suminagashi className="-z-10" />
 
-      <Reveal className="relative mx-auto max-w-6xl px-6 text-center sm:px-10">
-        <SectionEyebrow align="center" tone="onDark">
-          Contact
-        </SectionEyebrow>
+        <SectionEyebrow>Contact</SectionEyebrow>
 
-        <h2 className="mx-auto max-w-[20em] font-sans text-[clamp(1.05rem,4.2vw,2.5rem)] font-bold leading-snug tracking-[0.02em] text-white sm:max-w-none sm:whitespace-nowrap">
-          <MaskLines lines={[cta.title]} delay={0.15} />
-        </h2>
+        <div>
+          <h2 className="text-[clamp(2.1rem,6.4vw,6rem)] leading-[1.25] font-bold text-white">
+            <CharReveal lines={[cta.title]} delay={0.1} step={0.035} />
+          </h2>
 
-        <div className="mx-auto mt-6 max-w-2xl space-y-2 text-base leading-[1.9] text-white/85">
-          {cta.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end">
+            <Reveal delay={0.15} className="space-y-2 text-[0.9375rem] leading-[1.95] text-white/85 md:text-base md:leading-[1.95] lg:col-span-6">
+              {cta.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="pt-4 text-[0.8125rem] text-white/70">
+                {cta.lancersLabel}
+                <a
+                  href={COMPANY.lancersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-white underline underline-offset-4 transition-colors hover:text-shu-300"
+                >
+                  {cta.lancers}
+                </a>
+                <span aria-hidden className="mx-3 text-white/35">/</span>
+                {cta.note}
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.25} className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
+              <SiteButton href="/contact" tone="primary">{cta.contact}</SiteButton>
+              <SiteButton href="/works" tone="onDark">{cta.works}</SiteButton>
+            </Reveal>
+          </div>
         </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/contact"
-            className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563eb] px-8 py-3.5 text-sm font-semibold text-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#1d4ed8] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1220]"
-          >
-            <span className="inline-block origin-center transition-transform duration-300 group-hover:scale-110">
-              {cta.contact}
-            </span>
-            <span
-              aria-hidden
-              className="inline-flex w-[1em] shrink-0 justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            >
-              →
-            </span>
-          </Link>
-
-          <Link
-            href="/works"
-            className="group inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/40 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/12 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-          >
-            <span className="inline-block origin-center transition-transform duration-300 group-hover:scale-110">
-              {cta.works}
-            </span>
-            <span
-              aria-hidden
-              className="inline-flex w-[1em] shrink-0 justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            >
-              →
-            </span>
-          </Link>
-        </div>
-
-        <p className="mt-6 text-xs tracking-wide text-white/60">
-          {cta.lancersLabel}
-          <a
-            href={COMPANY.lancersUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-sky-300 underline-offset-4 transition-colors hover:text-sky-200 hover:underline"
-          >
-            {cta.lancers}
-          </a>
-        </p>
-
-        <p className="mt-4 text-[11px] tracking-wide text-white/45">{cta.note}</p>
-      </Reveal>
+      </div>
     </section>
   );
 }

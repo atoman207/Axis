@@ -5,7 +5,7 @@ import { useId, useRef, useState, type CSSProperties, type FocusEvent, type Poin
 import OpenAIMark from "@/components/OpenAIMark";
 import { useI18n } from "@/components/PreferencesProvider";
 import { useGsap } from "@/lib/gsap";
-import { EASE_OUT } from "@/lib/motion";
+import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { devicon, lucide, simpleIcon, type TechItem } from "@/lib/tech-icons";
 import { useMediaQuery } from "@/lib/use-media-query";
 
@@ -174,7 +174,7 @@ function StackTile({ tech }: { tech: TechItem }) {
   return (
     <li
       title={tech.name}
-      className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
+      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f1f2f3] transition-transform duration-500 ease-out-expo hover:-translate-y-1.5"
     >
       {tech.isOpenAI ? (
         <OpenAIMark size={22} />
@@ -208,10 +208,7 @@ export default function TechArchitecture() {
   // Highlighting only while someone is exploring; at rest every connection glows evenly.
   const [engaged, setEngaged] = useState(false);
 
-  // useId output can contain characters that break `url(#…)` references.
-  const uid = `arch${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const gradientId = `${uid}-edge`;
-  const panelId = `${uid}-panel`;
+  const panelId = `${useId()}-panel`;
 
   useGsap(rootRef, ({ gsap, ScrollTrigger, reduced }) => {
     const root = rootRef.current;
@@ -232,12 +229,12 @@ export default function TechArchitecture() {
 
     const tl = gsap.timeline({
       scrollTrigger: { trigger: root, start: "top 78%", once: true },
-      defaults: { ease: "power3.out" },
+      defaults: { ease: "expo.out" },
     });
-    tl.from(".arch-core", { scale: 0.4, opacity: 0, duration: 0.9, ease: "back.out(1.5)" })
-      .from(".arch-orbits", { opacity: 0, duration: 1.2 }, "<0.15")
-      .from(".arch-edge-base", { strokeDashoffset: 100, duration: 1.2, stagger: 0.07, ease: "power2.inOut" }, "<")
-      .from(".arch-satellite", { opacity: 0, scale: 0.7, y: 16, duration: 0.8, stagger: 0.08, ease: "back.out(1.6)" }, "-=1")
+    // the core lands, lines are drawn outward, and each layer pops up at the end of its line
+    tl.from(".arch-core", { scale: 0, duration: 1.1 })
+      .from(".arch-edge-base", { strokeDashoffset: 100, duration: 1.3, stagger: 0.06, ease: "expo.inOut" }, "-=0.8")
+      .from(".arch-satellite", { scale: 0, duration: 1, stagger: 0.09, ease: "back.out(1.7)" }, "-=0.9")
       .call(() => root.classList.add("is-live"), [], "-=0.4")
       .from(".arch-edge-label", { opacity: 0, duration: 0.6, stagger: 0.04 }, "<");
   }, []);
@@ -283,37 +280,6 @@ export default function TechArchitecture() {
           viewBox={`0 0 ${layout.w} ${layout.h}`}
           className="absolute inset-0 h-full w-full overflow-visible"
         >
-          <defs>
-            {/* userSpaceOnUse: a perfectly straight line has a zero-height box and would lose a bounding-box gradient */}
-            <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={layout.w} y2={layout.h}>
-              <stop offset="0%" stopColor="#2563eb" />
-              <stop offset="100%" stopColor="#60a5fa" />
-            </linearGradient>
-          </defs>
-
-          <g className="arch-orbits">
-            <circle
-              className="arch-orbit"
-              cx={layout.nodes.ai[0]}
-              cy={layout.nodes.ai[1]}
-              r={layout.coreR}
-              fill="none"
-              stroke={`url(#${gradientId})`}
-              strokeOpacity={0.55}
-              strokeDasharray="2 7"
-            />
-            <circle
-              className="arch-orbit arch-orbit--reverse"
-              cx={layout.nodes.ai[0]}
-              cy={layout.nodes.ai[1]}
-              r={layout.coreR * 1.45}
-              fill="none"
-              stroke={`url(#${gradientId})`}
-              strokeOpacity={0.25}
-              strokeDasharray="1 10"
-            />
-          </g>
-
           {EDGES.map((edge, i) => {
             const { d, label } = edgeGeometry(layout, edge);
             const linked = edge.from === active || edge.to === active;
@@ -323,15 +289,13 @@ export default function TechArchitecture() {
 
             return (
               <g key={`${edge.from}-${edge.to}`} className="arch-edge" data-state={state}>
-                <path className="arch-edge-base" d={d} pathLength={100} stroke={`url(#${gradientId})`} />
+                <path className="arch-edge-base" d={d} pathLength={100} />
                 <g className="arch-packet" style={pace}>
-                  <path className="arch-edge-glow" d={d} pathLength={100} stroke={`url(#${gradientId})`} />
-                  <path className="arch-edge-pulse" d={d} pathLength={100} style={{ stroke: "var(--arch-pulse)" }} />
+                  <path className="arch-edge-pulse" d={d} pathLength={100} />
                 </g>
                 {edge.twoWay && (
                   <g className="arch-packet arch-packet--back" style={returnPace}>
-                    <path className="arch-edge-glow" d={d} pathLength={100} stroke={`url(#${gradientId})`} />
-                    <path className="arch-edge-pulse" d={d} pathLength={100} style={{ stroke: "var(--arch-pulse)" }} />
+                    <path className="arch-edge-pulse" d={d} pathLength={100} />
                   </g>
                 )}
                 {layout.labels && (
@@ -367,50 +331,37 @@ export default function TechArchitecture() {
                     if (event.pointerType === "mouse") select(layer.id);
                   }}
                   data-state={state}
-                  className={`group/node flex flex-col items-center gap-2 rounded-2xl transition-opacity duration-500 focus-visible:outline-none data-[state=dim]:opacity-45 ${
+                  className={`group/node flex cursor-pointer flex-col items-center gap-2 rounded-card transition-opacity duration-500 data-[state=dim]:opacity-40 ${
                     isCore ? "" : "md:gap-2.5"
                   }`}
                 >
-                  {isCore ? (
+                  <span
+                    className={`relative flex h-[var(--orb)] w-[var(--orb)] items-center justify-center rounded-full transition-[transform,background-color,color] duration-700 ease-out-expo ${
+                      isCore
+                        ? "bg-shu-600 text-white group-hover/node:scale-110"
+                        : state === "active" && engaged
+                          ? "scale-110 bg-sumi text-background"
+                          : "bg-surface text-sumi"
+                    }`}
+                  >
+                    {isCore && (
+                      <>
+                        <span aria-hidden className="arch-halo absolute inset-0 -z-10 rounded-full bg-shu-400" />
+                        <span aria-hidden className="arch-halo arch-halo--late absolute inset-0 -z-10 rounded-full bg-shu-400" />
+                      </>
+                    )}
                     <span
-                      className="relative flex h-[var(--orb)] w-[var(--orb)] items-center justify-center rounded-full bg-[#2563eb] shadow-[0_12px_32px_-12px_rgba(37,99,235,0.55)] ring-1 ring-white/30 transition-transform duration-500 group-hover/node:scale-105 group-focus-visible/node:ring-2 group-focus-visible/node:ring-sky-300"
-                    >
-                      <span aria-hidden className="arch-halo absolute inset-0 rounded-full border border-sky-400/60" />
-                      <span aria-hidden className="arch-halo arch-halo--late absolute inset-0 rounded-full border border-shu-400/50" />
-                      {/* a light that circles the core */}
-                      <span
-                        aria-hidden
-                        className="absolute -inset-1.5 animate-[arch-spin_7s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(147,197,253,0.7)_60deg,transparent_140deg)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1px))]"
-                      />
-                      <span
-                        aria-hidden
-                        className="icon-mask h-[42%] w-[42%]"
-                        style={{ "--icon": `url(${layer.icon})`, backgroundColor: "#ffffff" } as CSSProperties}
-                      />
-                    </span>
-                  ) : (
-                    <span
-                      className={`relative flex h-[var(--orb)] w-[var(--orb)] items-center justify-center rounded-2xl border bg-popover/90 backdrop-blur transition-[transform,box-shadow,border-color] duration-500 group-hover/node:-translate-y-0.5 group-focus-visible/node:ring-2 group-focus-visible/node:ring-sky-400 ${
-                        state === "active" && engaged
-                          ? "-translate-y-0.5 scale-105 border-shu-500 shadow-[0_0_0_4px_rgba(37,99,235,0.12),0_14px_34px_-14px_rgba(11,18,32,0.35)]"
-                          : state === "near"
-                            ? "border-shu-300 shadow-[0_10px_26px_-12px_rgba(47,111,242,0.45)]"
-                            : "border-line shadow-[0_8px_24px_-14px_rgba(11,23,48,0.35)]"
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className="icon-mask h-[44%] w-[44%]"
-                        style={{ "--icon": `url(${layer.icon})` } as CSSProperties}
-                      />
-                    </span>
-                  )}
+                      aria-hidden
+                      className="icon-mask h-[40%] w-[40%]"
+                      style={{ "--icon": `url(${layer.icon})` } as CSSProperties}
+                    />
+                  </span>
                   {/* page-coloured backing so connections pass cleanly behind the caption */}
-                  <span className="flex flex-col items-center rounded-md bg-background/85 px-1.5 py-0.5 leading-tight backdrop-blur-[2px]">
-                    <span className="text-[10px] font-semibold tracking-[0.18em] text-sumi uppercase md:text-xs">
+                  <span className="flex flex-col items-center rounded-full bg-background px-3 py-1 leading-tight">
+                    <span className="text-[0.8125rem] font-bold text-sumi md:text-base">
                       {layer.title}
                     </span>
-                    <span className="mt-1 hidden text-[11px] text-faint md:block">{copy.layers[layer.id].label}</span>
+                    <span className="mt-0.5 hidden text-[0.8125rem] text-muted md:block">{copy.layers[layer.id].label}</span>
                   </span>
                 </button>
               </div>
@@ -428,27 +379,25 @@ export default function TechArchitecture() {
         </ul>
       </div>
 
-      <p className="mt-4 text-center text-xs text-faint md:mt-2">{copy.hint}</p>
+      <p className="mt-6 text-center text-sm text-muted md:mt-4">{copy.hint}</p>
 
-      <div id={panelId} aria-live="polite" className="mx-auto mt-6 max-w-3xl">
+      <div id={panelId} aria-live="polite" className="mx-auto mt-8 max-w-5xl">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-[0_18px_50px_-30px_rgba(11,23,48,0.35)] md:p-7"
+            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.8, ease: EASE_OUT } }}
+            exit={{ clipPath: "inset(100% 0% 0% 0%)", transition: { duration: 0.3, ease: EASE_IN_OUT } }}
+            className="rounded-panel bg-surface p-7 md:p-10"
           >
-            <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-shu-500" />
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
+            <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold tracking-[0.28em] text-accent uppercase">{activeLayer.title}</p>
-                <h3 className="mt-1 text-lg font-bold text-sumi md:text-xl">{activeCopy.label}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{activeCopy.description}</p>
+                <p className="font-en text-4xl leading-tight font-medium text-sumi md:text-5xl">{activeLayer.title}</p>
+                <h3 className="mt-2 text-lg font-bold text-sumi">{activeCopy.label}</h3>
+                <p className="mt-3 max-w-lg text-[0.9375rem] leading-[1.9] text-ink-soft">{activeCopy.description}</p>
               </div>
               <div className="shrink-0">
-                <p className="mb-2 text-[10px] tracking-[0.22em] text-faint uppercase">{copy.stackLabel}</p>
+                <p className="mb-3 text-sm text-muted">{copy.stackLabel}</p>
                 <ul className="flex flex-wrap gap-2">
                   {activeLayer.stack.map((tech) => (
                     <StackTile key={tech.name} tech={tech} />

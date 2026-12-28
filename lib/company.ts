@@ -17,6 +17,9 @@ export const WHATSAPP = {
   url: "https://wa.me/817094099711",
 } as const;
 
+/** Our Lucky Coin game, linked from the coin in the header. */
+export const LUCKY_COIN_URL = "https://luckybronzecoin.com/";
+
 // The pin is placed by street address; the floor is left out so Google resolves the building.
 const MAP_QUERY = encodeURIComponent("東京都港区浜松町2-2-15");
 

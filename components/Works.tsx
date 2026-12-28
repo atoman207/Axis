@@ -1,44 +1,40 @@
 "use client";
 
-import { AnimatePresence, motion, useInView } from "framer-motion";
-import { useMemo, useRef, useState, type ReactNode } from "react";
-import ClipReveal from "@/components/motion/ClipReveal";
-import TiltCard from "@/components/motion/TiltCard";
+import { AnimatePresence, motion } from "framer-motion";
+import { useMemo, useState, type ReactNode } from "react";
+import Rule from "@/components/motion/Rule";
+import Shutter from "@/components/motion/Shutter";
 import { useI18n } from "@/components/PreferencesProvider";
-import SitePreviewImage from "@/components/SitePreviewImage";
+import Reveal from "@/components/Reveal";
+import WorkCard from "@/components/WorkCard";
+import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import type { PortfolioData } from "@/lib/portfolio/types";
 import { OTHER_FILTER } from "@/lib/portfolio/types";
-import { getCategoriesForFilter, isOtherCategory } from "@/lib/portfolio/utils";
+import { getCategoriesForFilter } from "@/lib/portfolio/utils";
 
 const ALL_FILTER = "all";
 
-// A solid outline is too loud on the dark theme, so it softens there.
-const GOLD_BORDER = "border-gold-300 space:border-gold-300/30";
-
-function filterTabClass(isActive: boolean) {
-  return isActive
-    ? "border-gold-500 text-ai-950"
-    : `${GOLD_BORDER} bg-gold-100 text-sumi hover:bg-gold-200`;
-}
-
-/** Stack filter tab; the active highlight glides between tabs instead of jumping. */
-function FilterTab({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+/** Stack filter tab; the active pill glides between tabs instead of jumping. */
+function FilterTab({ active, count, onClick, children }: { active: boolean; count: number; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`relative isolate rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,transform] duration-300 active:scale-[0.97] ${filterTabClass(active)}`}
+      className={`relative isolate flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-300 ${
+        active ? "text-background" : "bg-surface text-sumi hover:bg-gold-200"
+      }`}
     >
       {active && (
         <motion.span
           layoutId="works-filter-active"
           aria-hidden
-          className="absolute inset-0 -z-10 rounded-full bg-gold-300 shadow-md ring-2 ring-gold-400/60"
-          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          className="absolute inset-0 -z-10 rounded-full bg-sumi"
+          transition={{ duration: 0.6, ease: EASE_OUT }}
         />
       )}
       {children}
+      <span className={`text-xs tabular-nums ${active ? "" : "text-muted"}`}>{count}</span>
     </button>
   );
 }
@@ -48,8 +44,6 @@ type Props = {
 };
 
 export default function Works({ portfolio }: Props) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
   const [activeFilter, setActiveFilter] = useState(ALL_FILTER);
   const [searchQuery, setSearchQuery] = useState("");
   const { t } = useI18n();
@@ -70,167 +64,110 @@ export default function Works({ portfolio }: Props) {
     activeFilter !== ALL_FILTER || searchQuery.trim().length > 0;
 
   return (
-    <section id="works" className="relative scroll-mt-20">
-      <div ref={ref} className="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-20 md:pt-16 md:pb-28">
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45, delay: 0.15 }}
-          className={`mb-10 rounded-3xl border ${GOLD_BORDER} bg-gold-50 p-5 md:p-6 shadow-sm`}
-        >
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative w-full lg:max-w-md">
-              <label htmlFor="portfolio-search" className="sr-only">
-                Search portfolio
-              </label>
-              <svg
-                viewBox="0 0 24 24"
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <input
-                id="portfolio-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder={t.works.searchPlaceholder}
-                className={`w-full rounded-2xl border ${GOLD_BORDER} bg-field py-3 pl-11 pr-4 text-sm text-ink-soft outline-none transition placeholder:text-faint focus:border-gold-500 focus:ring-4 focus:ring-gold-200`}
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
-              <span className={`rounded-full border ${GOLD_BORDER} bg-gold-200 px-3 py-1.5 font-medium text-sumi`}>
-                {visibleProjectCount} / {totalProjectCount} projects
-              </span>
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(ALL_FILTER);
-                    setSearchQuery("");
-                  }}
-                  className="rounded-full border border-gold-400 bg-field px-3 py-1.5 text-ink-soft transition hover:bg-gold-100"
-                >
-                  Clear filters
-                </button>
-              )}
-            </div>
+    <section id="works" className="section-padding relative scroll-mt-20 !pt-[clamp(3.5rem,7vw,6.5rem)]">
+      <div className="wrap">
+        <Reveal className="grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-end">
+          <div className="relative lg:col-span-5">
+            <label htmlFor="portfolio-search" className="sr-only">
+              Search portfolio
+            </label>
+            <svg
+              viewBox="0 0 24 24"
+              className="pointer-events-none absolute top-1/2 left-6 h-5 w-5 -translate-y-1/2 text-sumi"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              id="portfolio-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={t.works.searchPlaceholder}
+              className="h-16 w-full rounded-full border-2 border-transparent bg-surface pr-6 pl-14 text-base text-sumi transition-colors duration-300 placeholder:text-faint focus:border-shu-600 focus:outline-none space:focus:border-shu-400"
+            />
           </div>
 
-          <p className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
-            Skills / Stacks
-          </p>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            <FilterTab active={activeFilter === ALL_FILTER} onClick={() => setActiveFilter(ALL_FILTER)}>
-              All
-              <span className="ml-2 text-xs opacity-80">{totalProjectCount}</span>
-            </FilterTab>
-
-            {skillCategories.map((category) => (
-              <FilterTab
-                key={category.id}
-                active={activeFilter === category.id}
-                onClick={() => setActiveFilter(category.id)}
+          <div className="flex items-end justify-between gap-6 lg:col-span-7 lg:justify-end">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveFilter(ALL_FILTER);
+                  setSearchQuery("");
+                }}
+                className="mb-1 cursor-pointer text-sm font-medium text-sumi underline underline-offset-4 hover:text-accent"
               >
-                {category.label}
-                <span className="ml-2 text-xs opacity-80">{category.sites.length}</span>
-              </FilterTab>
-            ))}
-
-            <FilterTab active={activeFilter === OTHER_FILTER} onClick={() => setActiveFilter(OTHER_FILTER)}>
-              Other
-              <span className="ml-2 text-xs opacity-80">{otherProjectCount}</span>
-            </FilterTab>
+                Clear filters
+              </button>
+            )}
+            <p className="font-en ml-auto text-[clamp(3.5rem,7vw,6.5rem)] leading-[0.85] font-medium text-sumi tabular-nums lg:ml-0">
+              {visibleProjectCount}
+              <span className="ml-2 text-2xl tracking-normal text-muted">/{totalProjectCount}</span>
+            </p>
           </div>
-        </motion.div>
+        </Reveal>
 
-        {/* switching stacks cross-fades the whole result set; typing a search just updates it */}
+        <Reveal delay={0.1} className="mt-8 flex flex-wrap gap-2">
+          <FilterTab active={activeFilter === ALL_FILTER} count={totalProjectCount} onClick={() => setActiveFilter(ALL_FILTER)}>
+            All
+          </FilterTab>
+
+          {skillCategories.map((category) => (
+            <FilterTab
+              key={category.id}
+              active={activeFilter === category.id}
+              count={category.sites.length}
+              onClick={() => setActiveFilter(category.id)}
+            >
+              {category.label}
+            </FilterTab>
+          ))}
+
+          <FilterTab active={activeFilter === OTHER_FILTER} count={otherProjectCount} onClick={() => setActiveFilter(OTHER_FILTER)}>
+            Other
+          </FilterTab>
+        </Reveal>
+
+        {/* switching stacks wipes the whole result set; typing a search just updates it */}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeFilter}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE_OUT } }}
+            exit={{ opacity: 0, transition: { duration: 0.25, ease: EASE_IN_OUT } }}
+            className="mt-16 md:mt-24"
           >
             {filteredCategories.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-line bg-surface px-6 py-16 text-center">
-                <p className="text-lg font-semibold text-sumi">{t.works.emptyTitle}</p>
-                <p className="mt-2 text-sm text-muted">
-                  {t.works.emptyBody}
-                </p>
+              <div className="rounded-panel bg-surface px-6 py-24 text-center">
+                <p className="text-2xl font-bold text-sumi">{t.works.emptyTitle}</p>
+                <p className="mt-3 text-[0.9375rem] text-muted">{t.works.emptyBody}</p>
               </div>
             ) : (
-              <div className="space-y-14">
+              <div className="space-y-20 md:space-y-32">
                 {filteredCategories.map((category) => (
-                  <div key={category.id}>
-                    <motion.div
-                      initial={{ opacity: 0, y: 24 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-60px" }}
-                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                      className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between"
-                    >
-                      <div>
-                        <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-accent-alt">
-                          <span aria-hidden className="h-px w-6 bg-shu-500" />
-                          {isOtherCategory(category) ? "Other" : "Skill"}
-                        </p>
-                        <h3 className="text-xl md:text-2xl font-bold text-sumi">{category.label}</h3>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {category.stacks.map((stack) => (
-                          <span
-                            key={stack}
-                            className={`rounded-full border ${GOLD_BORDER} bg-gold-200 px-2.5 py-1 text-xs font-medium text-sumi`}
-                          >
-                            {stack}
-                          </span>
-                        ))}
-                      </div>
-                    </motion.div>
+                  <div key={category.id} className="relative pt-6 md:pt-8">
+                    <Rule />
+                    <Reveal className="mb-8 flex flex-col gap-2 md:mb-12 md:flex-row md:items-end md:justify-between">
+                      <h2 className="font-en flex items-start text-[clamp(2.25rem,5vw,4.25rem)] leading-none font-medium text-sumi">
+                        {category.label}
+                        <span className="mt-[0.2em] ml-3 text-base leading-none font-medium tracking-normal text-muted tabular-nums">
+                          {category.sites.length}
+                        </span>
+                      </h2>
+                      <p className="text-sm text-muted">{category.stacks.join(" / ")}</p>
+                    </Reveal>
 
-                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-14 xl:grid-cols-3">
                       {category.sites.map((site, siteIndex) => (
-                        <ClipReveal key={site.id} delay={0.07 * (siteIndex % 3)} className="h-full">
-                          <TiltCard max={4} className="h-full rounded-2xl">
-                            <a
-                              href={`/go/${site.id}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-gold-400 hover:shadow-[0_24px_48px_-28px_rgba(11,18,32,0.35)] focus-visible:outline-none"
-                            >
-                              <SitePreviewImage
-                                url={site.url}
-                                imageUrl={site.image_url}
-                                categoryLabel={category.label}
-                              />
-
-                              <div className="flex items-start justify-between gap-3 p-4">
-                                <div className="flex flex-wrap gap-1.5">
-                                  {category.stacks.map((stack) => (
-                                    <span
-                                      key={`${site.id}-${stack}`}
-                                      className="rounded bg-gold-100 px-2 py-0.5 text-[11px] text-ink-soft"
-                                    >
-                                      {stack}
-                                    </span>
-                                  ))}
-                                </div>
-                                <span className={`shrink-0 rounded-full border ${GOLD_BORDER} bg-gold-100 px-2 py-0.5 text-[10px] font-medium text-ink-soft transition group-hover:bg-gold-200`}>
-                                  Visit <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                                </span>
-                              </div>
-                            </a>
-                          </TiltCard>
-                        </ClipReveal>
+                        <Shutter key={site.id} delay={0.1 * (siteIndex % 3)} className="[--shutter-radius:0px]">
+                          <WorkCard site={site} categoryLabel={category.label} stacks={category.stacks} />
+                        </Shutter>
                       ))}
                     </div>
                   </div>

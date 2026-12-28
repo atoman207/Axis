@@ -2,8 +2,11 @@
 
 import { useEffect, useId, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import CharReveal from "@/components/motion/CharReveal";
 import { useI18n } from "@/components/PreferencesProvider";
 import SiteButton from "@/components/SiteButton";
+import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 
 export type ServiceDetail = {
   title: string;
@@ -12,8 +15,7 @@ export type ServiceDetail = {
   overview: string;
   steps: string[];
   features: string[];
-  accent: string;   // Tailwind text class e.g. "text-accent"
-  border: string;   // Tailwind border class
+  image: string;
 };
 
 interface Props {
@@ -54,114 +56,83 @@ export default function ServiceModal({ service, onClose }: Props) {
   return (
     <AnimatePresence>
       {service && (
-        <motion.div
-          key="modal-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-8"
-          onClick={onClose}
-        >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-ai-950/80 backdrop-blur-md" />
-
-          {/* Modal card */}
+        <div key="service-panel" data-lenis-prevent className="fixed inset-0 z-[200] flex justify-end">
           <motion.div
-            key="modal-card"
-            initial={{ scale: 0.88, y: 24, opacity: 0 }}
-            animate={{ scale: 1,    y: 0,  opacity: 1 }}
-            exit={{    scale: 0.88, y: 24, opacity: 0 }}
-            transition={{ type: "spring", damping: 28, stiffness: 320 }}
+            aria-hidden
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="absolute inset-0 bg-[#111215]/55"
+            onClick={onClose}
+          />
+
+          {/* slides in from the right edge */}
+          <motion.div
+            initial={{ x: "104%" }}
+            animate={{ x: "0%" }}
+            exit={{ x: "104%" }}
+            transition={{ duration: 0.75, ease: EASE_IN_OUT }}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-popover border border-line shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="relative m-2 flex w-full max-w-2xl flex-col overflow-hidden rounded-panel bg-popover md:m-4"
           >
-            {/* Close button */}
             <button
               ref={closeRef}
               onClick={onClose}
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-sunken border border-line flex items-center justify-center text-faint hover:text-sumi hover:bg-line transition-all z-10"
+              className="absolute top-4 right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-sumi text-background transition-transform duration-500 ease-out-expo hover:rotate-90"
               aria-label={labels.close}
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-4 h-4">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-5 w-5" aria-hidden>
+                <path d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
 
-            <div className="p-8 md:p-10">
-              {/* Header */}
-              <div className="mb-8">
-                <span className={`text-xs tracking-[0.3em] uppercase font-medium ${service.accent} mb-2 block`}>
-                  {service.subtitle || "Service"}
-                </span>
-                <h2 id={titleId} className="text-2xl md:text-3xl font-bold text-sumi">{service.title}</h2>
+            <div className="overflow-y-auto overscroll-contain">
+              <div className="relative aspect-[16/8]">
+                <Image src={service.image} alt="" fill sizes="(min-width: 768px) 672px, 100vw" className="object-cover object-right" />
               </div>
 
-              {/* Overview */}
-              <div className={`rounded-2xl p-6 mb-8 bg-shu-50 border ${service.border}`}>
-                <p className="text-ink-soft text-sm md:text-base leading-relaxed">{service.overview}</p>
-              </div>
+              <div className="p-6 md:p-10">
+                <h2 id={titleId} className="font-en text-4xl leading-tight font-medium text-sumi md:text-5xl">
+                  <CharReveal lines={[service.title]} trigger="mount" delay={0.4} />
+                </h2>
+                {service.subtitle && <p className="mt-2 text-lg font-bold text-sumi">{service.subtitle}</p>}
+                <p className="mt-6 text-[0.9375rem] leading-[1.95] text-ink-soft md:text-base md:leading-[1.95]">{service.overview}</p>
 
-              {/* Process */}
-              <div className="mb-8">
-                <h3 className="text-xs tracking-widest text-faint uppercase mb-4">{labels.process}</h3>
-                <div className="relative">
-                  <motion.div
-                    aria-hidden
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-4 top-0 bottom-0 w-px origin-top bg-gradient-to-b from-shu-500 to-shu-500/0"
-                  />
-                  <div className="space-y-4 pl-10">
-                    {service.steps.map((step, i) => (
-                      <motion.div
-                        key={step}
-                        initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.15 + i * 0.07 }}
-                        className="flex items-center gap-3"
-                      >
-                        <div className="absolute left-[11px] w-3.5 h-3.5 rounded-full bg-shu-100 border border-shu-300 flex items-center justify-center">
-                          <div className="w-1 h-1 rounded-full bg-shu-500" />
-                        </div>
-                        <span className="text-sm text-ink-soft">{step}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Features */}
-              <div>
-                <h3 className="text-xs tracking-widest text-faint uppercase mb-4">{labels.scope}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {service.features.map((f, i) => (
-                    <motion.span
-                      key={f}
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.25 + i * 0.04 }}
-                      className={`text-xs px-3 py-1.5 rounded-full bg-shu-50 border ${service.border} ${service.accent}`}
+                <h3 className="mt-10 text-lg font-bold text-sumi">{labels.process}</h3>
+                <ol className="mt-3">
+                  {service.steps.map((step, i) => (
+                    <motion.li
+                      key={step}
+                      initial={{ opacity: 0, x: 40 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8, delay: 0.45 + i * 0.06, ease: EASE_OUT }}
+                      className="flex items-baseline gap-5 border-t border-line py-3.5 text-[0.9375rem] text-ink-soft"
                     >
-                      {f}
-                    </motion.span>
+                      <span className="w-4 shrink-0 font-medium text-accent tabular-nums">{i + 1}</span>
+                      {step}
+                    </motion.li>
                   ))}
-                </div>
-              </div>
+                </ol>
 
-              {/* CTA */}
-              <div className="mt-8 border-t border-line-soft pt-6">
-                <SiteButton href="/contact" onClick={onClose}>
+                <h3 className="mt-10 text-lg font-bold text-sumi">{labels.scope}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="rounded-full bg-sunken px-4 py-2 text-[0.8125rem] font-medium text-sumi">
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <SiteButton href="/contact" tone="primary" onClick={onClose} className="mt-10">
                   {labels.cta}
                 </SiteButton>
               </div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );

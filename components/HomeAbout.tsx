@@ -1,6 +1,8 @@
 "use client";
 
-import CountUp from "@/components/motion/CountUp";
+import InkText from "@/components/motion/InkText";
+import RollNumber from "@/components/motion/RollNumber";
+import Rule from "@/components/motion/Rule";
 import { useI18n } from "@/components/PreferencesProvider";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -24,34 +26,32 @@ export default function HomeAbout({ stats }: Props) {
 
   return (
     <section className="section-padding relative">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <SectionHeading eyebrow="About" title={about.heading} />
+      <div className="wrap">
+        <SectionHeading size="statement" eyebrow="About" title={about.heading} />
+
+        <div className="mt-12 grid gap-10 md:mt-20 lg:grid-cols-12">
+          <div className="space-y-6 text-lg leading-[2] font-medium text-sumi md:text-2xl md:leading-[2] lg:col-span-8 lg:col-start-5">
+            {about.body.map((paragraph) => (
+              <InkText key={paragraph} text={paragraph} />
+            ))}
+            <Reveal className="pt-4">
+              <SiteButton href="/about">{about.link}</SiteButton>
+            </Reveal>
+          </div>
         </div>
 
-        <Reveal delay={0.1}>
-          <div className="space-y-5 text-sm leading-loose text-ink-soft md:text-base">
-            {about.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-
-          <dl className="mt-10 grid grid-cols-3 divide-x divide-line border-y border-line">
-            {figures.map((figure) => (
-              <div key={figure.label} className="group px-3 py-6 text-center first:pl-0 last:pr-0">
-                <dd className="font-en text-4xl font-medium leading-none text-sumi transition-colors duration-300 group-hover:text-accent sm:text-5xl">
-                  <CountUp value={figure.value} />
-                  {figure.unit && <span className="ml-1 text-sm font-medium text-muted">{figure.unit}</span>}
-                </dd>
-                <dt className="mt-3 text-[11px] leading-snug text-muted sm:text-xs">{figure.label}</dt>
-              </div>
-            ))}
-          </dl>
-
-          <SiteButton href="/about" className="mt-8">
-            {about.link}
-          </SiteButton>
-        </Reveal>
+        <dl className="mt-20 grid gap-x-8 md:mt-32 md:grid-cols-3">
+          {figures.map((figure, i) => (
+            <div key={figure.label} className="relative flex items-end justify-between gap-4 pt-6 pb-8 md:block md:pt-7 md:pb-0">
+              <Rule delay={i * 0.12} />
+              <dt className="text-sm font-medium text-ink-soft md:text-base">{figure.label}</dt>
+              <dd className="font-en flex items-baseline text-[clamp(4rem,11vw,10rem)] leading-none font-medium text-sumi md:mt-8">
+                <RollNumber value={figure.value} />
+                {figure.unit && <span className="ml-2 text-base font-bold tracking-normal md:text-xl">{figure.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

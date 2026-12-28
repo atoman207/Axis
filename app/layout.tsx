@@ -5,10 +5,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWidgets from "@/components/FloatingWidgets";
 import ClickRipples from "@/components/motion/ClickRipples";
+import Curtain from "@/components/motion/Curtain";
 import MotionProvider from "@/components/motion/MotionProvider";
-import NavigationProgress from "@/components/motion/NavigationProgress";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import PreferencesProvider from "@/components/PreferencesProvider";
-import SpaceBackground from "@/components/SpaceBackground";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { DEFAULT_LANG, DEFAULT_THEME } from "@/lib/preferences/config";
 
@@ -19,7 +19,7 @@ const meta = dictionaries[DEFAULT_LANG].meta;
 // (turbopack: "queries have exactly one entry"). Links keep fonts off the
 // serverless bundle and make Vercel builds deterministic.
 const FONT_STYLESHEET =
-  "https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap";
 
 export const metadata: Metadata = {
   title: {
@@ -96,9 +96,9 @@ export default function RootLayout({
         `}</Script>
         <PreferencesProvider initialLang={DEFAULT_LANG} initialTheme={DEFAULT_THEME}>
           <MotionProvider>
-            <NavigationProgress />
+            <SmoothScroll />
+            <Curtain />
             <ClickRipples />
-            <SpaceBackground />
             <div className="flex flex-col min-h-screen">
               <Header />
               <main className="flex-1">{children}</main>

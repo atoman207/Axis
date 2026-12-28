@@ -1,126 +1,72 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { useRef } from "react";
-import MaskLines from "@/components/motion/MaskLines";
+import CharReveal from "@/components/motion/CharReveal";
+import Shutter, { ParallaxImage } from "@/components/motion/Shutter";
 import { useI18n } from "@/components/PreferencesProvider";
-import SectionEyebrow from "@/components/SectionEyebrow";
-import { EASE_OUT } from "@/lib/motion";
 import type { PageKey } from "@/lib/i18n/dictionaries";
-import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
-// English eyebrow shown above the localized title, in both languages.
-const EYEBROWS: Record<PageKey, string> = {
+// Set very large above the localized title, in both languages.
+const WORDS: Record<PageKey, string> = {
   about: "Company",
-  career: "Career",
+  career: "Careers",
   contact: "Contact",
   service: "Service",
   technology: "Technology",
   works: "Works",
-  privacy: "Privacy Policy",
+  privacy: "Privacy",
 };
 
 interface Props {
   page: PageKey;
-  /** Optional full-bleed hero background image (e.g. /sites/bg/company_bg.png). */
+  /** Photo in the frame under the title (e.g. /sites/bg/company_bg.png). */
   backgroundImage?: string;
 }
 
 export default function PageHeader({ page, backgroundImage }: Props) {
   const { t } = useI18n();
-  const en = EYEBROWS[page];
   const { title, desc } = t.pageHeader[page];
-  const onImage = Boolean(backgroundImage);
-
-  // The photo drifts slower than the page while the header scrolls away.
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduced = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
 
   return (
-    <section
-      ref={sectionRef}
-      className={`page-header relative isolate overflow-hidden pt-32 pb-12 md:pt-40 md:pb-16 ${
-        onImage ? "page-header--media border-b border-white/10" : "grid-bg border-b border-line"
-      }`}
-      data-hero-section
-    >
-      {onImage ? (
-        <>
-          <motion.div
-            aria-hidden
-            className="absolute inset-0 -z-20 bg-ai-950"
-            style={reduced ? undefined : { y: photoY }}
+    <section data-hero-section className="relative pt-32 md:pt-44">
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="rise-in flex items-center gap-2.5 text-[0.8125rem] text-muted">
+          <Link href="/" className="transition-colors hover:text-sumi">
+            {t.nav.home}
+          </Link>
+          <span aria-hidden className="sun !h-1 !w-1" />
+          <span className="text-sumi">{title}</span>
+        </nav>
+
+        <p aria-hidden className="font-en mt-6 -ml-[0.04em] text-[clamp(3.9rem,15.5vw,14.5rem)] leading-[0.92] font-medium text-sumi md:mt-8">
+          <CharReveal lines={[WORDS[page]]} trigger="mount" delay={0.15} step={0.045} />
+        </p>
+
+        <div className="mt-8 grid gap-x-10 gap-y-5 md:mt-12 md:grid-cols-12 md:items-start">
+          <h1 className="flex items-center gap-3.5 text-2xl leading-snug font-bold text-sumi md:col-span-6 md:text-[2.25rem]">
+            <span aria-hidden className="sun !h-2.5 !w-2.5" />
+            <CharReveal lines={[title]} trigger="mount" delay={0.45} />
+          </h1>
+          <p
+            className="rise-in max-w-xl text-[0.9375rem] leading-[1.95] text-ink-soft md:col-span-6 md:text-base md:leading-[1.95]"
+            style={{ "--rise-delay": "0.6s" } as React.CSSProperties}
           >
-            {/* slow push-in on arrival */}
-            <motion.div
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-              style={{ backgroundImage: `url(${backgroundImage})` }}
-              initial={{ scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2.4, ease: EASE_OUT }}
-            />
-          </motion.div>
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1220]/88 via-[#0b1220]/72 to-[#0b1220]/45"
-          />
-          <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px overflow-hidden">
-            <span className="absolute inset-0 animate-[sweep-x_2.2s_cubic-bezier(0.65,0,0.35,1)_0.5s_both] bg-gradient-to-r from-transparent via-white/70 to-transparent" />
-          </div>
-        </>
-      ) : (
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
+            {desc}
+          </p>
+        </div>
+      </div>
+
+      {backgroundImage && (
+        <div className="mt-12 px-3 md:mt-16 md:px-5">
+          <Shutter
+            trigger="mount"
+            delay={0.35}
+            className="relative aspect-[4/3] [--shutter-radius:var(--radius-panel)] sm:aspect-[2/1] lg:aspect-[5/2]"
+          >
+            <ParallaxImage src={backgroundImage} sizes="100vw" priority amount={0.07} />
+          </Shutter>
         </div>
       )}
-
-      <div className="relative mx-auto max-w-7xl px-6">
-        <motion.nav
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          aria-label="Breadcrumb"
-          className={`font-en mb-8 flex items-center gap-2 text-[11px] tracking-[0.24em] ${
-            onImage ? "text-white/55" : "text-faint"
-          }`}
-        >
-          <Link
-            href="/"
-            className={onImage ? "transition-colors hover:text-white" : "transition-colors hover:text-sumi"}
-          >
-            HOME
-          </Link>
-          <span className={onImage ? "text-white/35" : "text-ghost"}>/</span>
-          <span className={onImage ? "text-sky-300" : "text-accent"}>{en.toUpperCase()}</span>
-        </motion.nav>
-
-        <SectionEyebrow delay={0.06} tone={onImage ? "onDark" : "default"}>
-          {en}
-        </SectionEyebrow>
-
-        <h1
-          className={`mb-5 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl ${
-            onImage ? "!text-white" : "text-sumi"
-          }`}
-        >
-          <MaskLines lines={[title]} trigger="mount" delay={0.15} />
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35, ease: EASE_OUT }}
-          className={`max-w-2xl text-sm leading-loose md:text-base ${
-            onImage ? "!text-white/85" : "text-muted"
-          }`}
-        >
-          {desc}
-        </motion.p>
-      </div>
     </section>
   );
 }

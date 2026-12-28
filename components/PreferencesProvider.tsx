@@ -20,15 +20,12 @@ import {
   type Theme,
 } from "@/lib/preferences/config";
 
-type Point = { x: number; y: number };
-
 type Preferences = {
   lang: Lang;
   theme: Theme;
   t: Dictionary;
   setLang: (lang: Lang) => void;
-  /** `origin` is where the circular reveal starts (usually the toggle button). */
-  setTheme: (theme: Theme, origin?: Point) => void;
+  setTheme: (theme: Theme) => void;
 };
 
 const PreferencesContext = createContext<Preferences | null>(null);
@@ -81,7 +78,7 @@ export default function PreferencesProvider({ initialLang, initialTheme, childre
     document.documentElement.lang = next;
   }, []);
 
-  const setTheme = useCallback((next: Theme, origin?: Point) => {
+  const setTheme = useCallback((next: Theme) => {
     const root = document.documentElement;
     const apply = () => {
       savePreference(THEME_COOKIE, next);
@@ -94,13 +91,7 @@ export default function PreferencesProvider({ initialLang, initialTheme, childre
       return;
     }
 
-    // Grow the new theme out of the toggle like a portal opening.
-    const x = origin?.x ?? window.innerWidth / 2;
-    const y = origin?.y ?? 0;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    root.style.setProperty("--reveal-x", `${x}px`);
-    root.style.setProperty("--reveal-y", `${y}px`);
-    root.style.setProperty("--reveal-r", `${radius}px`);
+    // The new theme rolls up over the old one (see THEME SWITCH in globals.css).
     root.classList.add(REVEAL_CLASS);
 
     const transition = document.startViewTransition(() => flushSync(apply));

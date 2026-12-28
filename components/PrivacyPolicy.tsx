@@ -8,25 +8,25 @@ export default function PrivacyPolicy() {
 
   return (
     <section className="section-padding relative">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <h2 className="text-lg font-bold leading-snug text-sumi sm:text-xl md:text-2xl">
+      <div className="wrap !max-w-5xl">
+        <h2 className="text-[clamp(1.6rem,3.6vw,2.75rem)] leading-[1.4] font-bold text-sumi">
           {policy.policyTitle}
         </h2>
 
-        <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-soft sm:mt-6 sm:leading-loose md:text-base">
+        <div className="mt-8 space-y-4 text-[0.9375rem] leading-[2] text-ink-soft md:text-base md:leading-[2]">
           {policy.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
 
-        <div className="mt-10 space-y-10 sm:mt-14 sm:space-y-12">
+        <div className="mt-16 md:mt-24">
           {policy.sections.map((section) => (
-            <article key={section.title}>
-              <h3 className="border-l-4 border-accent pl-3 text-base font-bold leading-snug sm:pl-4 sm:text-lg md:text-xl">
+            <article key={section.title} className="grid gap-x-10 gap-y-5 border-t border-line-strong py-10 md:grid-cols-12 md:py-14">
+              <h3 className="text-lg leading-[1.6] font-bold text-sumi md:col-span-4 md:text-xl md:leading-[1.6]">
                 {section.title}
               </h3>
 
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-ink-soft sm:leading-loose md:text-base">
+              <div className="space-y-4 text-[0.9375rem] leading-[1.95] text-ink-soft md:col-span-8">
                 {"body" in section &&
                   section.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
@@ -37,9 +37,9 @@ export default function PrivacyPolicy() {
                       {section.table.map((row) => (
                         <div
                           key={row.label}
-                          className="rounded-xl border border-line bg-surface px-4 py-3"
+                          className="rounded-card bg-surface px-5 py-4"
                         >
-                          <dt className="text-xs font-semibold tracking-wide text-sumi">
+                          <dt className="text-sm font-bold text-sumi">
                             {row.label}
                           </dt>
                           <dd className="mt-1.5 break-words text-ink-soft">{row.value}</dd>
@@ -48,15 +48,15 @@ export default function PrivacyPolicy() {
                     </dl>
 
                     {/* Tablet / desktop: table */}
-                    <div className="hidden overflow-x-auto rounded-xl border border-line sm:block">
+                    <div className="hidden overflow-x-auto rounded-card bg-surface sm:block">
                       <table className="w-full text-left text-sm">
                         <tbody>
                           {section.table.map((row) => (
                             <tr key={row.label} className="border-b border-line last:border-b-0">
-                              <th className="w-[34%] whitespace-nowrap bg-sunken px-4 py-3 align-top font-semibold text-sumi md:w-[38%]">
+                              <th className="w-[34%] px-6 py-4 align-top font-bold text-sumi md:w-[38%]">
                                 {row.label}
                               </th>
-                              <td className="break-words px-4 py-3 text-ink-soft">{row.value}</td>
+                              <td className="break-words px-6 py-4 text-ink-soft">{row.value}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -88,7 +88,7 @@ export default function PrivacyPolicy() {
                 {"subsections" in section &&
                   section.subsections?.map((sub) => (
                     <div key={sub.heading} className="space-y-3">
-                      <p className="font-semibold text-sumi">{sub.heading}</p>
+                      <p className="font-bold text-sumi">{sub.heading}</p>
                       {"body" in sub &&
                         sub.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                       {"bullets" in sub && sub.bullets && (

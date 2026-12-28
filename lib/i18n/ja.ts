@@ -59,6 +59,8 @@ const ja = {
     menu: "メニュー",
     contact: "お問い合わせ",
     home: `${COMPANY.name} トップページ`,
+    luckyCoin: "ラッキーコインゲーム",
+    luckyCoinLabel: "ラッキーコインゲーム（新しいタブで開きます）",
   },
 
   controls: {
@@ -640,6 +642,7 @@ const ja = {
       phone: { label: "電話番号", placeholder: "03-0000-0000" },
       message: { label: "お問い合わせ内容", placeholder: "プロジェクトの概要、ご要望などをご記入ください。" },
     },
+    fieldTags: { required: "必須", optional: "任意" },
     required: (label: string) => `${label}は必須です`,
     invalidEmail: "有効なメールアドレスを入力してください",
     messageTooShort: "お問い合わせ内容を10文字以上で入力してください",

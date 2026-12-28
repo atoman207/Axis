@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { useI18n } from "@/components/PreferencesProvider";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import SectionHeading from "@/components/SectionHeading";
 import SiteButton from "@/components/SiteButton";
 
 type Review = {
@@ -43,7 +43,7 @@ function Stars({ rating }: { rating: number }) {
         <svg
           key={i}
           viewBox="0 0 20 20"
-          className={`h-3.5 w-3.5 ${i < rating ? "text-gold-500" : "text-ghost"}`}
+          className={`h-3.5 w-3.5 ${i < rating ? "text-vermilion" : "text-ghost"}`}
           fill="currentColor"
           aria-hidden
         >
@@ -62,10 +62,10 @@ function ReviewCard({ review, index, avatarAlt }: { review: Review; index: numbe
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.35, delay: (index % PAGE_SIZE) * 0.05 }}
-      className="rounded-2xl border border-line-soft bg-surface p-6 shadow-sm"
+      className="rounded-panel bg-surface p-7"
     >
       <div className="mb-4 flex items-center gap-3">
-        <div className="relative h-12 w-12 overflow-hidden rounded-full border border-line bg-sunken">
+        <div className="relative h-12 w-12 overflow-hidden rounded-full bg-sunken">
           <Image
             src={review.avatar}
             alt={avatarAlt}
@@ -75,14 +75,14 @@ function ReviewCard({ review, index, avatarAlt }: { review: Review; index: numbe
           />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold text-sumi">{review.name}</p>
+          <p className="truncate font-bold text-sumi">{review.name}</p>
           <p className="truncate text-xs text-faint">
             {review.role} / {review.company}
           </p>
         </div>
         <Stars rating={review.rating} />
       </div>
-      <p className="text-sm leading-relaxed text-ink-soft">{review.body}</p>
+      <p className="text-[0.9375rem] leading-[1.9] text-ink-soft">{review.body}</p>
     </motion.article>
   );
 }
@@ -99,29 +99,11 @@ export default function Reviews() {
   const canCollapse = visibleCount > PAGE_SIZE;
 
   return (
-    <section id="reviews" className="section-padding relative overflow-hidden bg-band">
-      <div ref={ref} className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12 text-center sm:mb-14">
-          <SectionEyebrow align="center">Reviews</SectionEyebrow>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-3 text-2xl font-bold sm:text-3xl md:text-5xl"
-          >
-            {t.reviews.title}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="text-sm text-muted md:text-base"
-          >
-            {t.reviews.lead}
-          </motion.p>
-        </div>
+    <section id="reviews" className="section-padding relative">
+      <div ref={ref} className="wrap">
+        <SectionHeading eyebrow="Reviews" title={t.reviews.title} lead={t.reviews.lead} className="mb-14 md:mb-20" />
 
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <AnimatePresence initial={false} mode="popLayout">
             {visibleReviews.map((review, index) => (
               <ReviewCard
@@ -148,13 +130,13 @@ export default function Reviews() {
               <SiteButton
                 type="button"
                 onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, reviews.length))}
-                className="px-7"
+               
               >
                 See More
               </SiteButton>
             )}
             {canCollapse && (
-              <SiteButton type="button" onClick={() => setVisibleCount(PAGE_SIZE)} className="px-7">
+              <SiteButton type="button" onClick={() => setVisibleCount(PAGE_SIZE)}>
                 See Less
               </SiteButton>
             )}

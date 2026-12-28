@@ -1,7 +1,8 @@
 /** Icon CDN helpers shared by the service cards, tech stack and architecture diagram. */
 
+// Pinned: "latest" renames files from time to time, which left the AWS icon broken.
 export function devicon(path: string) {
-  return `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`;
+  return `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}`;
 }
 
 export function simpleIcon(slug: string, hex?: string) {

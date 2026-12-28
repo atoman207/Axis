@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useI18n } from "@/components/PreferencesProvider";
+import { EASE_OUT } from "@/lib/motion";
 
 const quickReplies = [
   { key: "service", href: "/service" },
@@ -30,25 +31,26 @@ export default function Chatbot() {
   }, [open]);
 
   return (
-    <div ref={panelRef} className="fixed bottom-4 left-4 z-50 sm:bottom-6 sm:left-6">
+    <div ref={panelRef} className="fixed bottom-3 left-3 z-40 md:bottom-5 md:left-5">
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.22 }}
-            className="mb-3 w-[min(90vw,320px)] overflow-hidden rounded-2xl border border-line bg-popover shadow-2xl sm:mb-4 sm:w-[min(92vw,340px)]"
+            // grows out of the button in the corner
+            initial={{ clipPath: "circle(0% at 1.75rem 100%)" }}
+            animate={{ clipPath: "circle(150% at 1.75rem 100%)" }}
+            exit={{ clipPath: "circle(0% at 1.75rem 100%)" }}
+            transition={{ duration: 0.7, ease: EASE_OUT }}
+            className="mb-3 w-[min(90vw,340px)] overflow-hidden rounded-card bg-popover"
           >
-            <div className="bg-[#2563eb] px-4 py-3.5 text-white sm:px-5 sm:py-4">
-              <p className="text-sm font-semibold">{t.chatbot.title}</p>
-              <p className="mt-1 text-xs text-white/85">
+            <div className="bg-shu-600 px-5 py-5 text-white">
+              <p className="text-base font-bold">{t.chatbot.title}</p>
+              <p className="mt-1 text-[0.8125rem] text-white/85">
                 {t.chatbot.subtitle}
               </p>
             </div>
 
-            <div className="space-y-3 px-4 py-3.5 sm:px-5 sm:py-4">
-              <div className="rounded-2xl rounded-tl-sm bg-sunken px-3.5 py-2.5 text-sm leading-relaxed text-ink-soft sm:px-4 sm:py-3">
+            <div className="space-y-4 p-5">
+              <div className="text-sm leading-[1.9] text-ink-soft">
                 {t.chatbot.greeting[0]}
                 <br />
                 {t.chatbot.greeting[1]}
@@ -60,7 +62,7 @@ export default function Chatbot() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-full border border-shu-200 bg-shu-50 px-3 py-1.5 text-xs font-medium text-accent-strong transition hover:bg-shu-100"
+                    className="rounded-full bg-sunken px-4 py-2 text-[0.8125rem] font-bold text-sumi transition-colors duration-300 hover:bg-sumi hover:text-background"
                   >
                     {t.chatbot.quick[item.key]}
                   </Link>
@@ -77,7 +79,7 @@ export default function Chatbot() {
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? t.chatbot.close : t.chatbot.open}
         aria-expanded={open}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-shu-600 text-white shadow-lg shadow-shu-600/30 transition hover:bg-shu-700 hover:shadow-xl sm:h-14 sm:w-14"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-shu-600 text-white transition-transform duration-500 ease-out-expo hover:scale-110"
       >
         {open ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" strokeWidth="2">
