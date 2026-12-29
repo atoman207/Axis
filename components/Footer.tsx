@@ -11,7 +11,7 @@ import { NAV_ITEMS } from "@/lib/navigation";
 const contactChannels = [
   // Lancers' own 認定ランサー rank badge, as shown on the profile — the channel for all inquiries and contracts
   { name: "Lancers", verified: true, href: COMPANY.lancersUrl, icon: "/icons/lancers-badge-authorized.svg", iconClass: "h-7 w-7 object-contain" },
-  { name: "Chatwork", href: "https://www.chatwork.com/koholab", icon: "/icons/chatwork.svg", iconClass: "h-6 w-6 object-contain" },
+  { name: "Chatwork", href: "https://www.chatwork.com/masa2694", icon: "/icons/chatwork.svg", iconClass: "h-6 w-6 object-contain" },
   { name: "note", href: "https://note.com/koholab", icon: "/icons/note.svg", iconClass: "h-5 w-5 object-contain" },
   { name: "LINE", href: "https://line.me/ti/p/XSUZTyrXGh", icon: "/icons/line.svg", iconClass: "h-5 w-5 object-contain" },
   { name: "YOUTRUST", href: "https://youtrust.jp/users/4c12c75a8320d69bbca6ef854e6cf876", icon: "/icons/youtrust.png", iconClass: "h-6 w-6 object-contain" },
