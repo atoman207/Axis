@@ -6,16 +6,16 @@ import { useI18n } from "@/components/PreferencesProvider";
 import SectionHeading from "@/components/SectionHeading";
 import { useGsap } from "@/lib/gsap";
 import { EASE_OUT } from "@/lib/motion";
-import { lucide } from "@/lib/tech-icons";
+import { japanIcon } from "@/lib/tech-icons";
 
 const STAGES = [
-  { key: "requirement", title: "Requirement",  icon: lucide("clipboard-list") },
-  { key: "architecture", title: "Architecture", icon: lucide("network") },
-  { key: "design", title: "Design",       icon: lucide("palette") },
-  { key: "development", title: "Development",  icon: lucide("code-xml") },
-  { key: "testing", title: "Testing",      icon: lucide("shield-check") },
-  { key: "deployment", title: "Deployment",   icon: lucide("rocket") },
-  { key: "maintenance", title: "Maintenance",  icon: lucide("wrench") },
+  { key: "requirement", title: "Requirement",  icon: japanIcon("scroll") },
+  { key: "architecture", title: "Architecture", icon: japanIcon("pagoda") },
+  { key: "design", title: "Design",       icon: japanIcon("crane") },
+  { key: "development", title: "Development",  icon: japanIcon("soroban") },
+  { key: "testing", title: "Testing",      icon: japanIcon("stamp") },
+  { key: "deployment", title: "Deployment",   icon: japanIcon("shinkansen") },
+  { key: "maintenance", title: "Maintenance",  icon: japanIcon("bonsai") },
 ] as const;
 
 /** Layout position of `el` inside `ancestor`, ignoring transforms (entrance animations move things). */
@@ -131,7 +131,7 @@ export default function DevFlow() {
               />
               <span
                 aria-hidden
-                className="icon-mask relative h-6 w-6 lg:h-7 lg:w-7"
+                className="icon-mask relative h-8 w-8 lg:h-10 lg:w-10"
                 style={{ "--icon": `url(${stage.icon})` } as CSSProperties}
               />
             </span>

@@ -3,9 +3,9 @@
 import { useI18n } from "@/components/PreferencesProvider";
 import SectionHeading from "@/components/SectionHeading";
 import SiteButton from "@/components/SiteButton";
-import TechArchitecture from "@/components/TechArchitecture";
+import TechnologyVisuals from "@/components/TechnologyVisuals";
 
-/** The architecture map in brief; the full stack and development flow live on /technology. */
+/** The architecture artwork in brief; the full stack and development flow live on /technology. */
 export default function HomeTechnology() {
   const { t } = useI18n();
   const copy = t.home.technology;
@@ -20,7 +20,7 @@ export default function HomeTechnology() {
           action={<SiteButton href="/technology">{copy.link}</SiteButton>}
           className="mb-16 md:mb-24"
         />
-        <TechArchitecture />
+        <TechnologyVisuals />
       </div>
     </section>
   );

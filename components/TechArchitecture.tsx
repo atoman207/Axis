@@ -6,19 +6,23 @@ import OpenAIMark from "@/components/OpenAIMark";
 import { useI18n } from "@/components/PreferencesProvider";
 import { useGsap } from "@/lib/gsap";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
-import { devicon, lucide, simpleIcon, type TechItem } from "@/lib/tech-icons";
+import { devicon, japanIcon, simpleIcon, type TechItem } from "@/lib/tech-icons";
 import { useMediaQuery } from "@/lib/use-media-query";
 
 type LayerId = "ai" | "frontend" | "backend" | "database" | "cloud";
 
 type Layer = { id: LayerId; title: string; icon: string; stack: TechItem[] };
 
-/** In reading order (top → bottom, left → right) so keyboard focus follows the picture. */
+/**
+ * In reading order (top → bottom, left → right) so keyboard focus follows the picture.
+ * Each layer has a Japanese counterpart: clouds, the lantern at the shop front, the daruma that
+ * works toward a goal, the castle that holds the ground, and the storehouse.
+ */
 const LAYERS: Layer[] = [
   {
     id: "cloud",
     title: "Cloud",
-    icon: lucide("cloud-cog"),
+    icon: japanIcon("cloud"),
     stack: [
       { name: "AWS", src: devicon("amazonwebservices/amazonwebservices-original-wordmark.svg"), wide: true },
       { name: "Azure", src: devicon("azure/azure-original.svg") },
@@ -31,7 +35,7 @@ const LAYERS: Layer[] = [
   {
     id: "frontend",
     title: "Frontend",
-    icon: lucide("monitor-smartphone"),
+    icon: japanIcon("lantern"),
     stack: [
       { name: "React", src: devicon("react/react-original.svg") },
       { name: "Next.js", src: simpleIcon("nextdotjs", "000000") },
@@ -43,7 +47,7 @@ const LAYERS: Layer[] = [
   {
     id: "ai",
     title: "AI",
-    icon: lucide("brain-circuit"),
+    icon: japanIcon("daruma"),
     stack: [
       { name: "OpenAI", isOpenAI: true },
       { name: "Claude", src: simpleIcon("anthropic", "D4A27F") },
@@ -55,7 +59,7 @@ const LAYERS: Layer[] = [
   {
     id: "backend",
     title: "Backend",
-    icon: lucide("server-cog"),
+    icon: japanIcon("castle"),
     stack: [
       { name: "Node.js", src: devicon("nodejs/nodejs-original.svg") },
       { name: "FastAPI", src: devicon("fastapi/fastapi-original.svg") },
@@ -67,7 +71,7 @@ const LAYERS: Layer[] = [
   {
     id: "database",
     title: "Database",
-    icon: lucide("database"),
+    icon: japanIcon("storehouse"),
     stack: [
       { name: "PostgreSQL", src: devicon("postgresql/postgresql-original.svg") },
       { name: "MySQL", src: devicon("mysql/mysql-original.svg") },
@@ -352,7 +356,7 @@ export default function TechArchitecture() {
                     )}
                     <span
                       aria-hidden
-                      className="icon-mask h-[40%] w-[40%]"
+                      className="icon-mask h-1/2 w-1/2"
                       style={{ "--icon": `url(${layer.icon})` } as CSSProperties}
                     />
                   </span>

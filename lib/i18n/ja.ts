@@ -604,6 +604,13 @@ const ja = {
       deployment: "リリース・本番展開",
       maintenance: "運用・保守・改善",
     },
+    visuals: {
+      architecture: "AIを核に、フロントエンド・バックエンド・データベース・クラウドをつなぐ構成",
+      team: "ひとつのチームで一貫対応",
+      connected: "つながるシステムと運用",
+      growth: "事業の成長を支える仕組み",
+      quality: "品質とセキュリティ",
+    },
   },
 
   works: {

@@ -5,7 +5,7 @@ import Marquee from "@/components/motion/Marquee";
 import OpenAIMark from "@/components/OpenAIMark";
 import { useI18n } from "@/components/PreferencesProvider";
 import SectionHeading from "@/components/SectionHeading";
-import TechArchitecture from "@/components/TechArchitecture";
+import TechnologyVisuals from "@/components/TechnologyVisuals";
 import { devicon, simpleIcon, type TechItem } from "@/lib/tech-icons";
 
 const techStack: TechItem[] = [
@@ -97,7 +97,7 @@ export default function Technology() {
 
       <div className="wrap mt-[clamp(6rem,13vw,12rem)]">
         <SectionHeading eyebrow="Architecture" title={copy.architecture.title} lead={copy.architecture.lead} as="h3" className="mb-16 md:mb-24" />
-        <TechArchitecture />
+        <TechnologyVisuals />
       </div>
 
       <div className="wrap mt-[clamp(6rem,13vw,12rem)]">

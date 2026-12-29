@@ -618,6 +618,13 @@ const en: Dictionary = {
       deployment: "Release & production rollout",
       maintenance: "Operations, maintenance & improvement",
     },
+    visuals: {
+      architecture: "AI at the core, connecting frontend, backend, database and cloud",
+      team: "One team, end to end",
+      connected: "Connected systems and operations",
+      growth: "Built to grow the business",
+      quality: "Quality and security",
+    },
   },
 
   works: {

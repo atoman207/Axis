@@ -9,8 +9,12 @@ export function simpleIcon(slug: string, hex?: string) {
   return `https://cdn.simpleicons.org/${slug}${hex ? `/${hex}` : ""}`;
 }
 
-export function lucide(name: string) {
-  return `https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/${name}.svg`;
+/**
+ * Japanese motifs from ICOOON MONO (https://icooon-mono.com/license/): free for commercial use
+ * without credit, but not to be redistributed as icons or hotlinked, so they are served from here.
+ */
+export function japanIcon(name: string) {
+  return `/icons/japan/${name}.svg`;
 }
 
 export type TechItem = {
