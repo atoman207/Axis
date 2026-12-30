@@ -10,7 +10,6 @@ import PreferenceControls from "@/components/PreferenceControls";
 import { useI18n } from "@/components/PreferencesProvider";
 import SiteButton from "@/components/SiteButton";
 import SiteLogo from "@/components/SiteLogo";
-import WhatsAppLink from "@/components/WhatsAppLink";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { NAV_ITEMS } from "@/lib/navigation";
 
@@ -114,9 +113,6 @@ export default function Header() {
           <div className={`ml-auto flex items-center gap-1.5 ${showJa ? "xl:ml-8" : "xl:ml-4"}`}>
             <LuckyCoinLink />
 
-            {/* icon alone on phones; the number is in the menu there */}
-            {lang === "en" && <WhatsAppLink className="p-2 text-sm" numberClassName="hidden md:inline" />}
-
             <PreferenceControls className="hidden min-[520px]:flex" />
 
             <div className="ml-1 hidden xl:block">
@@ -180,7 +176,6 @@ export default function Header() {
               <SiteButton href="/contact" tone="primary" onClick={() => closeIfHere("/contact")}>
                 {t.header.contact}
               </SiteButton>
-              {lang === "en" && <WhatsAppLink className="text-base md:hidden" />}
               <PreferenceControls className="min-[520px]:hidden" />
             </motion.div>
           </motion.div>

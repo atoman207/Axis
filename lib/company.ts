@@ -11,12 +11,6 @@ export const COMPANY = {
   lancersLabel: "lancers.jp/profile/axis1144",
 } as const;
 
-/** WhatsApp contact, shown in the English version only. wa.me takes the number as digits alone. */
-export const WHATSAPP = {
-  number: "+81 70-9409-9711",
-  url: "https://wa.me/817094099711",
-} as const;
-
 /** Our Lucky Coin game, linked from the coin in the header. */
 export const LUCKY_COIN_URL = "https://luckybronzecoin.com/";
 
